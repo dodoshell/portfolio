@@ -305,7 +305,7 @@ export const pullNotes: PullNote[] = [
   {
     repo: 'LearningCircuit/local-deep-research',
     number: 8532,
-    fallback: { title: 'fix(search): describe what clearing the warned-URL set costs, and test it', state: 'open', stars: 9555 },
+    fallback: { title: 'fix(search): describe what clearing the warned-URL set costs, and test it', state: 'merged', stars: 9670 },
     summary: {
       en: 'Follow-up to #8511: the code comment and the changelog now say that after 256 blocked URLs the warning can appear once more for each of them, and new tests pin that limit, the behaviour outside a research run and the DEBUG level of the construction line.',
       it: 'Seguito della #8511: il commento nel codice e il changelog ora dicono che dopo 256 URL bloccati l’avviso può ricomparire una volta per ciascuno, e nuovi test fissano quel limite, il comportamento fuori da una ricerca e il livello DEBUG della riga di costruzione.',
@@ -314,7 +314,7 @@ export const pullNotes: PullNote[] = [
   {
     repo: 'pmd/pmd',
     number: 7312,
-    fallback: { title: '[java] Fix #7310: UnusedAssignment false positive for increment in do-while condition', state: 'open', stars: 5527 },
+    fallback: { title: '[java] Fix #7310: UnusedAssignment false positive for increment in do-while condition', state: 'merged', stars: 5527 },
     summary: {
       en: 'The UnusedAssignment rule reported the i++ in a do-while condition as never used, while the same increment in a while loop was fine. The condition of a do-while is now checked again after the body, so the increment counts as read.',
       it: 'La regola UnusedAssignment segnalava come mai usato l’i++ nella condizione di un do-while, mentre lo stesso incremento in un while andava bene. Ora la condizione del do-while viene ricontrollata dopo il corpo, e l’incremento risulta letto.',
@@ -359,7 +359,7 @@ export const pullNotes: PullNote[] = [
   {
     repo: 'pmd/pmd',
     number: 7330,
-    fallback: { title: '[java] Fix #7329: Resolve this-qualified fields in InsecureCryptoIv and HardCodedCryptoKey', state: 'open', stars: 5529 },
+    fallback: { title: '[java] Fix #7329: Resolve this-qualified fields in InsecureCryptoIv and HardCodedCryptoKey', state: 'merged', stars: 5529 },
     summary: {
       en: 'InsecureCryptoIv and HardCodedCryptoKey missed a hard-coded key or IV when the field was passed as this.field, though they caught the same field written without this. Both forms are now reported.',
       it: 'InsecureCryptoIv e HardCodedCryptoKey non vedevano una chiave o un IV fissi nel codice quando il campo era passato come this.field, mentre lo stesso campo scritto senza this veniva segnalato. Ora vengono segnalate entrambe le forme.',
@@ -485,7 +485,7 @@ export const pullNotes: PullNote[] = [
   {
     repo: 'LearningCircuit/local-deep-research',
     number: 8825,
-    fallback: { title: 'fix(settings): return the default for unrecognized boolean setting strings', state: 'open', stars: 9619 },
+    fallback: { title: 'fix(settings): return the default for unrecognized boolean setting strings', state: 'merged', stars: 9619 },
     summary: {
       en: 'Setting the Wayback agent or URL quality checks to "disabled" turned them on, because any word the parser did not know counted as true. These settings now read "disabled" and "enabled" like the rest of the app, and an unknown value falls back to the default.',
       it: "Impostare l'agente Wayback o il controllo qualità degli URL su \"disabled\" li accendeva, perché ogni parola sconosciuta valeva come vero. Ora queste impostazioni leggono \"disabled\" ed \"enabled\" come il resto dell'app, e un valore sconosciuto torna al default.",
