@@ -500,4 +500,13 @@ export const pullNotes: PullNote[] = [
       it: "Con l'output inviato a un log (`EvoSci deploy | tee`), Ctrl+C chiudeva deploy ma lasciava acceso il suo server. Ora il server viene fermato anche quando il messaggio di arresto non si può più stampare.",
     },
   },
+  {
+    repo: 'open-constructs/cdk-terrain',
+    number: 636,
+    fallback: { title: 'fix(provider-generator): make bindings for nested collections of objects type-check', state: 'merged', stars: 285 },
+    summary: {
+      en: 'A provider attribute holding a list of lists of objects, or a map of lists, produced TypeScript bindings that did not compile. The generated types now match on both sides, and a test type-checks all six nested shapes.',
+      it: 'Un attributo di un provider che contiene una lista di liste di oggetti, o una mappa di liste, generava binding TypeScript che non compilavano. Ora i tipi generati coincidono da entrambe le parti, e un test controlla i tipi di tutte e sei le forme annidate.',
+    },
+  },
 ]
