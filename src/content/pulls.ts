@@ -509,4 +509,13 @@ export const pullNotes: PullNote[] = [
       it: 'Un attributo di un provider che contiene una lista di liste di oggetti, o una mappa di liste, generava binding TypeScript che non compilavano. Ora i tipi generati coincidono da entrambe le parti, e un test controlla i tipi di tutte e sei le forme annidate.',
     },
   },
+  {
+    repo: 'ludo-technologies/pyscn',
+    number: 905,
+    fallback: { title: 'fix(parser): keep the expression after yield from', state: 'open', stars: 1126 },
+    summary: {
+      en: 'Everything after `yield from` was invisible to the analyzer, so generator-style classes looked split into unrelated parts and their complexity was undercounted. The expression after `yield from` is now analyzed like the one after `return`.',
+      it: 'Tutto ciò che seguiva `yield from` era invisibile all’analizzatore, così le classi scritte con generatori sembravano divise in parti scollegate e la loro complessità risultava più bassa. Ora l’espressione dopo `yield from` viene analizzata come quella dopo `return`.',
+    },
+  },
 ]
