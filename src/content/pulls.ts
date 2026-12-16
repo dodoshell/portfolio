@@ -527,4 +527,13 @@ export const pullNotes: PullNote[] = [
       it: 'Un link come http://ex.com\\@evil.com/ veniva raggruppato e mostrato sotto evil.com, un host che il browser del lettore non aprirebbe. Ora questi link restano come sono scritti, senza essere uniti alle pagine di un altro sito.',
     },
   },
+  {
+    repo: 'open-constructs/cdk-terrain',
+    number: 671,
+    fallback: { title: 'fix(cli): keep the version probes quiet when terraform is missing', state: 'open', stars: 289 },
+    summary: {
+      en: 'With no terraform installed, every command, even synth, printed error lines and a link to HashiCorp’s install page before the real “Could not find terraform” message. Those lines now go to the debug log, and the real error comes first.',
+      it: 'Senza terraform installato, ogni comando, anche synth, stampava righe di errore e un link alla pagina di installazione di HashiCorp prima del vero messaggio “Could not find terraform”. Ora quelle righe finiscono nel log di debug e l’errore vero arriva subito.',
+    },
+  },
 ]
