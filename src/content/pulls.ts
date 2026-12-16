@@ -563,4 +563,13 @@ export const pullNotes: PullNote[] = [
       it: 'Un URL di cartella del mirror con una query string (tipo ?ref=main) riceveva il nome del file del bundle web dopo la query, quindi il download chiedeva la cartella. Ora il nome va nel percorso e la query resta.',
     },
   },
+  {
+    repo: 'LearningCircuit/local-deep-research',
+    number: 11062,
+    fallback: { title: "fix(web): log a failed source save's URL through redact_url_for_log", state: 'open', stars: 9803 },
+    summary: {
+      en: 'When saving a research source failed, the error log printed its full URL, so a token in the path or in a signed link reached every log sink. The log now shows only the scheme and host.',
+      it: 'Quando il salvataggio di una fonte falliva, il log d\'errore stampava l\'URL completo, quindi un token nel percorso o in un link firmato finiva in tutti i log. Ora il log mostra solo schema e host.',
+    },
+  },
 ]
