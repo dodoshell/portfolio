@@ -545,4 +545,13 @@ export const pullNotes: PullNote[] = [
       it: 'Il pacchetto dichiarava i tipi TypeScript ma non li pubblicava, quindi chi lo importava riceveva “could not find a declaration file”. Ora il build genera le dichiarazioni e la CI controlla che siano nel pacchetto.',
     },
   },
+  {
+    repo: 'floci-io/floci-az',
+    number: 1006,
+    fallback: { title: 'fix(aks): return disableLocalAccounts, aadProfile and nodeProvisioningProfile', state: 'open', stars: 996 },
+    summary: {
+      en: 'The Azure emulator dropped three AKS cluster settings (local accounts, Entra ID, node provisioning), so a cluster read back without them. They are now kept and returned, with Azure\'s documented defaults.',
+      it: 'L\'emulatore Azure perdeva tre impostazioni dei cluster AKS (account locali, Entra ID, provisioning dei nodi), che tornavano vuote in lettura. Ora vengono salvate e restituite, con i default documentati da Azure.',
+    },
+  },
 ]
