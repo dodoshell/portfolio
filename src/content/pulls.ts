@@ -536,4 +536,13 @@ export const pullNotes: PullNote[] = [
       it: 'Senza terraform installato, ogni comando, anche synth, stampava righe di errore e un link alla pagina di installazione di HashiCorp prima del vero messaggio “Could not find terraform”. Ora quelle righe finiscono nel log di debug e l’errore vero arriva subito.',
     },
   },
+  {
+    repo: 'mliebelt/pgn-viewer',
+    number: 827,
+    fallback: { title: 'fix: publish the TypeScript declarations (#826)', state: 'open', stars: 188 },
+    summary: {
+      en: 'The package promised TypeScript types but shipped none, so projects importing it got “could not find a declaration file”. The build now generates the declarations, and CI checks they are in the package.',
+      it: 'Il pacchetto dichiarava i tipi TypeScript ma non li pubblicava, quindi chi lo importava riceveva “could not find a declaration file”. Ora il build genera le dichiarazioni e la CI controlla che siano nel pacchetto.',
+    },
+  },
 ]
