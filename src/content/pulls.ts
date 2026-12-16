@@ -554,4 +554,13 @@ export const pullNotes: PullNote[] = [
       it: 'L\'emulatore Azure perdeva tre impostazioni dei cluster AKS (account locali, Entra ID, provisioning dei nodi), che tornavano vuote in lettura. Ora vengono salvate e restituite, con i default documentati da Azure.',
     },
   },
+  {
+    repo: 'repowise-dev/repowise',
+    number: 7449,
+    fallback: { title: "fix(serve): put the web tarball name before a mirror URL's query", state: 'open', stars: 8619 },
+    summary: {
+      en: 'A mirror folder URL with a query string (like ?ref=main) got the web bundle file name appended after the query, so the download asked for the folder. The name now goes on the path and the query is kept.',
+      it: 'Un URL di cartella del mirror con una query string (tipo ?ref=main) riceveva il nome del file del bundle web dopo la query, quindi il download chiedeva la cartella. Ora il nome va nel percorso e la query resta.',
+    },
+  },
 ]
