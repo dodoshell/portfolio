@@ -518,4 +518,13 @@ export const pullNotes: PullNote[] = [
       it: 'Tutto ciò che seguiva `yield from` era invisibile all’analizzatore, così le classi scritte con generatori sembravano divise in parti scollegate e la loro complessità risultava più bassa. Ora l’espressione dopo `yield from` viene analizzata come quella dopo `return`.',
     },
   },
+  {
+    repo: 'LearningCircuit/local-deep-research',
+    number: 11055,
+    fallback: { title: 'fix(citations): keep a URL with a backslash in its authority unchanged in canonical_url_key', state: 'open', stars: 9803 },
+    summary: {
+      en: 'A source link like http://ex.com\\@evil.com/ was grouped and shown under evil.com, a host the reader’s browser would not open. Such links are now kept as written instead of being merged with another site’s pages.',
+      it: 'Un link come http://ex.com\\@evil.com/ veniva raggruppato e mostrato sotto evil.com, un host che il browser del lettore non aprirebbe. Ora questi link restano come sono scritti, senza essere uniti alle pagine di un altro sito.',
+    },
+  },
 ]
