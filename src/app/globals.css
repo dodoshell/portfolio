@@ -56,30 +56,138 @@ body {
   line-height: 0.92;
 }
 
-/* The one orchestrated moment: the name surfaces from below a mask on load. */
-.hero-name {
-  animation: hero-rise 1.1s cubic-bezier(0.2, 0.7, 0.1, 1) 0.15s both;
-  background: linear-gradient(100deg, var(--color-nacre) 30%, var(--color-lilac) 55%, var(--color-iris) 70%, var(--color-nacre) 90%);
-  background-size: 220% 100%;
+/* In a layer, so utilities such as md:hidden still win over these classes. */
+@layer components {
+  /* The one orchestrated moment: the terminal answers whoami, and the name
+     surfaces from below a mask. Everything is in the markup from the start;
+     the animation only hides it until its turn, so it reads fine without JS. */
+  .hero-name {
+    background: linear-gradient(100deg, var(--color-nacre) 30%, var(--color-lilac) 55%, var(--color-iris) 70%, var(--color-nacre) 90%);
+    background-size: 220% 100%;
+    background-clip: text;
+    color: transparent;
+    animation: hero-rise 1.1s cubic-bezier(0.2, 0.7, 0.1, 1) var(--d, 0.15s) both;
+  }
+
+  @keyframes hero-rise {
+    from {
+      clip-path: inset(100% 0 0 0);
+      transform: translateY(0.25em);
+      background-position: 100% 0;
+    }
+    to {
+      clip-path: inset(-10% 0 -10% 0);
+      transform: none;
+      background-position: 0 0;
+    }
+  }
+
+  /* A command typed one character at a time: the line widens in whole
+     characters of the monospace face. */
+  .t-type {
+    display: inline-block;
+    max-width: calc(100% - 4ch);
+    overflow: hidden;
+    vertical-align: bottom;
+    white-space: nowrap;
+    animation: t-type var(--t, 0.4s) steps(var(--n, 10), end) var(--d, 0s) both;
+  }
+
+  @keyframes t-type {
+    from {
+      width: 0;
+    }
+    to {
+      width: calc(var(--n, 10) * 1ch);
+    }
+  }
+
+  /* Output appears at once, the way a shell prints it. */
+  .t-show {
+    animation: t-show 0.18s ease-out var(--d, 0s) both;
+  }
+
+  @keyframes t-show {
+    from {
+      opacity: 0;
+      visibility: hidden;
+    }
+  }
+
+  .t-cursor {
+    animation: t-blink 1.1s steps(1, end) infinite;
+  }
+
+  @keyframes t-blink {
+    50% {
+      opacity: 0;
+    }
+  }
+
+  /* Back from a case study: the finished screen straight away. */
+  .terminal-typed :is(.t-type, .t-show, .hero-name) {
+    animation: none;
+  }
+
+  /* With less motion asked for, the same finished screen and a steady cursor. */
+  @media (prefers-reduced-motion: reduce) {
+    .hero-name,
+    .t-type,
+    .t-show,
+    .t-cursor {
+      animation: none;
+    }
+  }
+}
+
+/* The terminal's prompt line draws the focus ring around itself instead. */
+.terminal input:focus-visible {
+  outline: none;
+}
+
+/* The same pearly gradient as the name, for the open source numbers. */
+.gradient-text {
+  background: linear-gradient(100deg, var(--color-nacre) 15%, var(--color-lilac) 60%, var(--color-iris) 95%);
   background-clip: text;
   color: transparent;
 }
 
-@keyframes hero-rise {
-  from {
-    clip-path: inset(100% 0 0 0);
-    transform: translateY(0.25em);
-    background-position: 100% 0;
+/* The project gallery runs edge to edge but its first card lines up with the
+   page's text column, and snapping keeps that alignment. */
+.gallery {
+  --edge: max(1.25rem, calc((100% - 72rem) / 2));
+  padding-inline: var(--edge);
+  scroll-padding-inline: var(--edge);
+  scrollbar-width: none;
+}
+
+.gallery::-webkit-scrollbar {
+  display: none;
+}
+
+@media (min-width: 48rem) {
+  .gallery {
+    --edge: max(2rem, calc((100% - 72rem) / 2));
   }
+}
+
+/* The band of project names: two copies side by side, shifted by one copy's width. */
+.marquee-track {
+  animation: marquee var(--marquee-duration, 90s) linear infinite;
+}
+
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes marquee {
   to {
-    clip-path: inset(-10% 0 -10% 0);
-    transform: none;
-    background-position: 0 0;
+    transform: translateX(-50%);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-name {
+  .marquee-track {
     animation: none;
   }
 }
@@ -88,10 +196,11 @@ body {
   animation: shell-fade-in 1.4s ease-out both;
 }
 
+/* Opacity only: the canvas measures its box when it mounts, and a scale here
+   would leave it a few percent smaller than the window. */
 @keyframes shell-fade-in {
   from {
     opacity: 0;
-    transform: scale(0.96);
   }
 }
 

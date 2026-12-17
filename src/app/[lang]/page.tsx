@@ -2,6 +2,9 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { Suspense, ViewTransition } from 'react'
+import { Gallery } from '@/components/home/Gallery'
+import { Terminal, type TerminalPull } from '@/components/home/Terminal'
+import { SpiralGlyph } from '@/components/shell/SpiralGlyph'
 import { projects } from '@/content/projects'
 import { getDictionary, isLocale, type Dictionary, type Locale } from '@/i18n/dictionaries'
 import { getPulls, type Pull } from '@/lib/github'
@@ -14,7 +17,9 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
 
   return (
     <>
-      <Hero dict={dict.hero} />
+      <Suspense fallback={<Hero lang={lang} dict={dict.hero} pulls={[]} counts={{ merged: 0, open: 0 }} />}>
+        <HeroWithPulls lang={lang} dict={dict.hero} />
+      </Suspense>
       <Work lang={lang} dict={dict.work} />
       <Suspense fallback={<UpstreamShell dict={dict.upstream} />}>
         <Upstream lang={lang} dict={dict.upstream} />
@@ -25,37 +30,86 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
   )
 }
 
-function Hero({ dict }: { dict: Dictionary['hero'] }) {
+// Newest merge first. GitHub gives the merge dates; without them (the offline
+// snapshot) the order of pullNotes stands in, where new entries go last.
+function recentlyMerged(pulls: Pull[]): TerminalPull[] {
+  return pulls
+    .map((pull, index) => ({ pull, index }))
+    .filter(({ pull }) => pull.state === 'merged')
+    .toSorted((a, b) => (b.pull.mergedAt ?? '').localeCompare(a.pull.mergedAt ?? '') || b.index - a.index)
+    .slice(0, 6)
+    .map(({ pull }) => ({ repo: pull.repo, number: pull.number, title: pull.title, url: pull.url }))
+}
+
+async function HeroWithPulls({ lang, dict }: { lang: Locale; dict: Dictionary['hero'] }) {
+  const pulls = await getPulls()
+  const counts = {
+    merged: pulls.filter((pull) => pull.state === 'merged').length,
+    open: pulls.filter((pull) => pull.state === 'open').length,
+  }
+  return <Hero lang={lang} dict={dict} pulls={recentlyMerged(pulls)} counts={counts} />
+}
+
+// The name is the answer to whoami in a shell, and the seashell turns beside it.
+function Hero({
+  lang,
+  dict,
+  pulls,
+  counts,
+}: {
+  lang: Locale
+  dict: Dictionary['hero']
+  pulls: TerminalPull[]
+  counts: { merged: number; open: number }
+}) {
   return (
-    <section data-shell="nacre" className="relative flex min-h-dvh items-end px-5 pt-28 pb-16 md:items-center md:px-8">
-      <div className="mx-auto w-full max-w-6xl">
-        <p className="mb-6 text-mist">{dict.role}</p>
-        <h1 className="display hero-name text-[clamp(4.5rem,17vw,13rem)] font-extrabold">dodoshell</h1>
-        <p className="mt-8 max-w-[34ch] text-[clamp(1.25rem,2.4vw,1.75rem)] leading-snug text-nacre/90">{dict.line}</p>
-        <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4">
-          <a
-            href="#work"
-            className="rounded-full bg-nacre px-7 py-3.5 font-medium text-abyss transition-transform hover:scale-[1.03] active:scale-[0.98]"
-          >
-            {dict.cta}
-          </a>
-          <p className="flex items-center gap-2.5 text-sm text-mist">
-            <span className="relative flex size-2">
-              <span className="absolute inline-flex size-full animate-ping rounded-full bg-iris opacity-60 motion-reduce:animate-none" />
-              <span className="relative inline-flex size-2 rounded-full bg-iris" />
-            </span>
-            {dict.availability}
-          </p>
+    <section
+      data-shell="nacre"
+      className="relative flex min-h-dvh items-end px-5 pt-[40vh] pb-10 md:items-center md:px-8 md:pt-28 md:pb-16"
+    >
+      <div className="mx-auto grid w-full max-w-6xl min-w-0 md:grid-cols-12">
+        <div className="min-w-0 md:col-span-7">
+          <Terminal lang={lang} dict={dict} pulls={pulls} counts={counts} githubUrl={githubUrl} email={contactEmail} />
+          <div className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-5">
+            <a
+              href="#work"
+              className="rounded-full bg-nacre px-7 py-3.5 font-medium text-abyss transition-transform hover:scale-[1.03] active:scale-[0.98]"
+            >
+              {dict.cta}
+            </a>
+            <a
+              href="#contact"
+              className="rounded-full border border-nacre/25 px-7 py-3.5 text-nacre transition-colors hover:border-iris/70"
+            >
+              {dict.contact}
+            </a>
+            <p className="flex items-center gap-2.5 text-sm text-mist md:ml-4">
+              <span aria-hidden className="size-2 rounded-full bg-iris" />
+              {dict.availability}
+            </p>
+          </div>
         </div>
       </div>
     </section>
   )
 }
 
-function SectionHeading({ title, intro }: { title: string; intro: string }) {
+function SectionHeading({
+  id,
+  title,
+  intro,
+  className = 'mb-14 md:mb-20',
+}: {
+  id?: string
+  title: string
+  intro: string
+  className?: string
+}) {
   return (
-    <div className="mb-14 max-w-2xl md:mb-20">
-      <h2 className="display text-[clamp(2.75rem,7vw,5.5rem)] font-bold">{title}</h2>
+    <div className={`max-w-2xl ${className}`}>
+      <h2 id={id} className="display text-[clamp(2.75rem,7vw,5.5rem)] font-bold">
+        {title}
+      </h2>
       <p className="mt-6 text-lg text-mist">{intro}</p>
     </div>
   )
@@ -63,57 +117,57 @@ function SectionHeading({ title, intro }: { title: string; intro: string }) {
 
 function Work({ lang, dict }: { lang: Locale; dict: Dictionary['work'] }) {
   return (
-    <section id="work" data-shell="work" className="scroll-mt-20 px-5 py-28 md:px-8">
-      <div className="mx-auto max-w-6xl">
-        <SectionHeading title={dict.heading} intro={dict.intro} />
-        <ul className="flex flex-col gap-24 md:gap-32">
-          {projects.map((project, index) => (
-            <li
-              key={project.slug}
-              data-shell={project.slug}
-              data-shell-side={index % 2 ? 'right' : 'left'}
-              className="grid items-center gap-8 md:grid-cols-12 md:gap-12"
+    <section id="work" data-shell="work" tabIndex={-1} className="scroll-mt-20 py-28 outline-none">
+      <Gallery
+        slugs={projects.map((project) => project.slug)}
+        labelledBy="work-heading"
+        labels={{ previous: dict.previous, next: dict.next }}
+        header={<SectionHeading id="work-heading" title={dict.heading} intro={dict.intro} className="" />}
+      >
+        {projects.map((project) => (
+          <li key={project.slug} className="w-[84vw] shrink-0 snap-start sm:w-[min(64vw,46rem)]">
+            {/* The screenshot repeats the case study link for the pointer; keyboards use the button below. */}
+            <Link
+              href={`/${lang}/work/${project.slug}`}
+              tabIndex={-1}
+              aria-hidden
+              className="group block overflow-hidden rounded-2xl border border-nacre/10"
             >
+              <ViewTransition name={`shot-${project.slug}`}>
+                <Image
+                  src={project.image.src}
+                  width={project.image.width}
+                  height={project.image.height}
+                  alt=""
+                  sizes="(min-width: 640px) 64vw, 84vw"
+                  className="aspect-[16/10] w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                />
+              </ViewTransition>
+            </Link>
+            <div className="mt-7 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+              <ViewTransition name={`title-${project.slug}`}>
+                <h3 className="display w-fit text-[clamp(2.25rem,4.5vw,3.5rem)] font-bold">{project.name}</h3>
+              </ViewTransition>
+              <p className="text-sm text-mist">{project.stack.slice(0, 4).join(', ')}</p>
+            </div>
+            <p className="mt-3 max-w-[42ch] text-lg text-nacre/90">{project.tagline[lang]}</p>
+            <div className="mt-7 flex flex-wrap gap-3">
               <Link
                 href={`/${lang}/work/${project.slug}`}
-                className={`group relative block overflow-hidden rounded-2xl border border-nacre/10 md:col-span-7 ${index % 2 ? 'md:order-2' : ''}`}
+                className="rounded-full bg-nacre px-6 py-3 font-medium text-abyss transition-transform hover:scale-[1.03]"
               >
-                <ViewTransition name={`shot-${project.slug}`}>
-                  <Image
-                    src={project.image.src}
-                    width={project.image.width}
-                    height={project.image.height}
-                    alt=""
-                    sizes="(min-width: 768px) 60vw, 100vw"
-                    className="aspect-[16/10] w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-                  />
-                </ViewTransition>
+                {dict.caseStudy}
               </Link>
-              <div className="md:col-span-5">
-                <ViewTransition name={`title-${project.slug}`}>
-                  <h3 className="display w-fit text-[clamp(2.5rem,5vw,4rem)] font-bold">{project.name}</h3>
-                </ViewTransition>
-                <p className="mt-4 text-xl text-nacre/90">{project.tagline[lang]}</p>
-                <p className="mt-4 text-mist">{project.stack.slice(0, 5).join(', ')}</p>
-                <div className="mt-8 flex flex-wrap gap-3">
-                  <Link
-                    href={`/${lang}/work/${project.slug}`}
-                    className="rounded-full bg-nacre px-6 py-3 font-medium text-abyss transition-transform hover:scale-[1.03]"
-                  >
-                    {dict.caseStudy}
-                  </Link>
-                  <a
-                    href={project.demoUrl}
-                    className="rounded-full border border-nacre/25 px-6 py-3 text-nacre transition-colors hover:border-iris/70"
-                  >
-                    {dict.demo}
-                  </a>
-                </div>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </div>
+              <a
+                href={project.demoUrl}
+                className="rounded-full border border-nacre/25 px-6 py-3 text-nacre transition-colors hover:border-iris/70"
+              >
+                {dict.demo}
+              </a>
+            </div>
+          </li>
+        ))}
+      </Gallery>
     </section>
   )
 }
@@ -148,14 +202,52 @@ function groupByRepo(pulls: Pull[]): RepoGroup[] {
     .toSorted((a, b) => b.merged - a.merged || b.open - a.open || b.stars - a.stars)
 }
 
-function UpstreamShell({ dict, children }: { dict: Dictionary['upstream']; children?: React.ReactNode }) {
+function UpstreamShell({
+  dict,
+  marquee,
+  children,
+}: {
+  dict: Dictionary['upstream']
+  marquee?: React.ReactNode
+  children?: React.ReactNode
+}) {
   return (
-    <section id="upstream" data-shell="upstream" className="scroll-mt-20 px-5 py-28 md:px-8">
-      <div className="mx-auto max-w-6xl">
-        <SectionHeading title={dict.heading} intro={dict.intro} />
-        {children}
+    <section id="upstream" data-shell="upstream" tabIndex={-1} className="scroll-mt-20 py-28 outline-none">
+      {marquee}
+      <div className="mt-20 px-5 md:mt-28 md:px-8">
+        <div className="mx-auto max-w-6xl">
+          <SectionHeading title={dict.heading} intro={dict.intro} />
+          {children}
+        </div>
       </div>
     </section>
+  )
+}
+
+// The projects I've sent fixes to, drifting past on a pale band. It repeats
+// the list below, so screen readers skip it; it holds still on hover and
+// for anyone who prefers less motion.
+function Marquee({ names }: { names: string[] }) {
+  const run = () => (
+    <ul className="flex shrink-0 items-center">
+      {names.map((name) => (
+        <li key={name} className="flex items-center">
+          <span className="px-6 md:px-9">{name}</span>
+          <SpiralGlyph className="size-[0.7em] text-lilac" />
+        </li>
+      ))}
+    </ul>
+  )
+  return (
+    <div aria-hidden className="marquee overflow-hidden bg-nacre py-4 text-abyss md:py-5">
+      <div
+        className="marquee-track display flex w-max text-[clamp(1.75rem,3.4vw,2.75rem)] font-extrabold"
+        style={{ '--marquee-duration': `${names.length * 5}s` } as React.CSSProperties}
+      >
+        {run()}
+        {run()}
+      </div>
+    </div>
   )
 }
 
@@ -178,12 +270,14 @@ async function Upstream({ lang, dict }: { lang: Locale; dict: Dictionary['upstre
       .join(', ')
 
   return (
-    <UpstreamShell dict={dict}>
-      <dl className="mb-14 grid grid-cols-2 gap-x-8 gap-y-8 md:mb-20 md:grid-cols-4">
+    <UpstreamShell dict={dict} marquee={<Marquee names={groups.map((group) => group.repo.split('/')[1])} />}>
+      <dl className="mb-16 grid grid-cols-2 gap-x-8 gap-y-10 md:mb-24 md:grid-cols-4">
         {stats.map((stat) => (
-          <div key={stat.label} className="flex flex-col gap-2">
+          <div key={stat.label} className="flex flex-col gap-3">
             <dt className="max-w-[20ch] text-sm leading-snug text-mist">{stat.label}</dt>
-            <dd className="display order-first text-[clamp(3rem,7vw,5rem)] font-bold">{stat.value}</dd>
+            <dd className="display gradient-text order-first text-[clamp(3.75rem,10vw,7.5rem)] font-extrabold">
+              {stat.value}
+            </dd>
           </div>
         ))}
       </dl>
@@ -244,17 +338,22 @@ async function Upstream({ lang, dict }: { lang: Locale; dict: Dictionary['upstre
 
 function Process({ dict }: { dict: Dictionary['process'] }) {
   return (
-    <section id="process" data-shell="process" className="scroll-mt-20 px-5 py-28 md:px-8">
-      <div className="mx-auto max-w-6xl">
-        <h2 className="display mb-14 max-w-3xl text-[clamp(2.75rem,7vw,5.5rem)] font-bold md:mb-20">{dict.heading}</h2>
-        <ol className="grid gap-x-12 gap-y-14 md:grid-cols-2">
+    <section
+      id="process"
+      data-shell="process"
+      tabIndex={-1}
+      className="scroll-mt-20 px-5 py-20 outline-none md:px-8 md:py-28"
+    >
+      <div className="mx-auto grid max-w-6xl gap-12 md:grid-cols-12 md:gap-10">
+        <h2 className="display text-[clamp(2.5rem,5.5vw,4.25rem)] font-bold md:col-span-4">{dict.heading}</h2>
+        <ol className="grid gap-x-10 gap-y-10 sm:grid-cols-2 md:col-span-8">
           {dict.steps.map((step, index) => (
-            <li key={step.title} className="grid grid-cols-[3rem_1fr] gap-4">
-              <span className="display text-4xl font-bold text-lilac">{index + 1}</span>
-              <div>
-                <h3 className="text-xl font-semibold">{step.title}</h3>
-                <p className="mt-3 max-w-[46ch] text-mist">{step.body}</p>
+            <li key={step.title} className="border-t border-nacre/12 pt-5">
+              <div className="flex items-baseline gap-3">
+                <span className="display text-2xl font-bold text-lilac">{index + 1}</span>
+                <h3 className="text-lg leading-snug font-semibold">{step.title}</h3>
               </div>
+              <p className="mt-2.5 max-w-[46ch] text-mist">{step.body}</p>
             </li>
           ))}
         </ol>
@@ -264,26 +363,48 @@ function Process({ dict }: { dict: Dictionary['process'] }) {
 }
 
 function Contact({ dict }: { dict: Dictionary['contact'] }) {
+  const mail = contactEmail
+    ? { href: `mailto:${contactEmail}`, command: 'mail', target: contactEmail }
+    : { href: githubUrl, command: 'open', target: githubUrl.replace('https://', '') }
+
   return (
-    <section id="contact" data-shell="contact" className="scroll-mt-20 px-5 py-32 md:px-8 md:py-44">
-      <div className="mx-auto max-w-6xl text-center">
-        <h2 className="display mx-auto max-w-4xl text-[clamp(2.75rem,8vw,6.5rem)] font-bold">{dict.heading}</h2>
-        <p className="mx-auto mt-8 max-w-xl text-lg text-mist">{dict.body}</p>
-        <div className="mt-12 flex flex-wrap justify-center gap-4">
-          <a
-            href={githubUrl}
-            className="rounded-full bg-nacre px-8 py-4 text-lg font-medium text-abyss transition-transform hover:scale-[1.03]"
-          >
-            {dict.github}
-          </a>
-          {contactEmail && (
+    <section
+      id="contact"
+      data-shell="contact"
+      tabIndex={-1}
+      className="scroll-mt-20 px-5 py-28 outline-none md:px-8 md:py-40"
+    >
+      <div className="mx-auto max-w-6xl">
+        <h2 className="display text-[clamp(4.5rem,15vw,12rem)] font-extrabold">{dict.heading}</h2>
+        <div className="mt-12 grid gap-10 md:mt-16 md:grid-cols-12 md:items-end">
+          <p className="max-w-[46ch] text-lg text-mist md:col-span-6">
+            <span className="text-nacre">{dict.lead}</span> {dict.body}
+          </p>
+          <div className="flex flex-col items-start gap-7 md:col-span-6 md:items-end">
             <a
-              href={`mailto:${contactEmail}`}
-              className="rounded-full border border-nacre/25 px-8 py-4 text-lg transition-colors hover:border-iris/70"
+              href={githubUrl}
+              className="rounded-full bg-nacre px-8 py-4 text-lg font-medium text-abyss transition-transform hover:scale-[1.03]"
             >
-              {dict.email}
+              {dict.github}
             </a>
-          )}
+            {/* Without an address the line points to GitHub too, so it stays out of the tab
+                order and the accessibility tree. */}
+            <a
+              href={mail.href}
+              {...(contactEmail ? {} : { tabIndex: -1, 'aria-hidden': true })}
+              className="group font-mono text-sm text-mist md:text-base"
+            >
+              <span className="text-iris">~</span> $ {mail.command}{' '}
+              <span className="text-nacre underline decoration-mist/40 underline-offset-4 group-hover:decoration-iris">
+                {mail.target}
+              </span>
+              <span
+                aria-hidden
+                className="t-cursor ml-1.5 inline-block h-[1.1em] w-[0.55em] translate-y-[0.2em] bg-nacre/80"
+              />
+              {contactEmail && <span className="sr-only">{dict.email}</span>}
+            </a>
+          </div>
         </div>
       </div>
     </section>

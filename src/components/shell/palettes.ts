@@ -4,12 +4,12 @@ export type ShellPalette = {
   colors: [string, string, string]
   // Horizontal resting position on wide screens, in scene units.
   x: number
-  // How much the surface boils: 0 is a calm pearl, 1 is restless.
+  // How much the colours drift across the surface: 0 is calm, 1 is restless.
   turbulence: number
 }
 
 export const palettes: Record<string, ShellPalette> = {
-  nacre: { colors: ['#a898ff', '#7fe3d6', '#f4a8c8'], x: 1.6, turbulence: 0.55 },
+  nacre: { colors: ['#a898ff', '#7fe3d6', '#f4a8c8'], x: 1.75, turbulence: 0.55 },
   work: { colors: ['#8b7bff', '#5fd4e8', '#e3b5ff'], x: -1.6, turbulence: 0.35 },
   upstream: { colors: ['#6ee7b7', '#7fe3d6', '#a3b8ff'], x: 1.7, turbulence: 0.8 },
   process: { colors: ['#a898ff', '#c4b5fd', '#7fe3d6'], x: -1.7, turbulence: 0.25 },

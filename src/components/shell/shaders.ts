@@ -61,51 +61,25 @@ float dither(vec2 pixel) {
 `
 
 export const vertexShader = /* glsl */ `
-uniform float uTime;
-uniform float uTurbulence;
-uniform vec2 uPointer;
-
 varying vec3 vNormal;
 varying vec3 vPosition;
 varying vec3 vObject;
-varying float vDisplacement;
-
-${noise}
-
-float displacement(vec3 p) {
-  float slow = snoise(p * 0.9 + vec3(uTime * 0.1));
-  float fine = snoise(p * 1.8 - vec3(uTime * 0.14)) * 0.08;
-  // The surface swells toward the pointer, like something soft being pressed.
-  float pull = max(dot(normalize(p), normalize(vec3(uPointer, 0.6))), 0.0);
-  return (slow + fine) * (0.018 + uTurbulence * 0.028) + pull * pull * 0.04;
-}
+varying vec2 vCoord;
 
 void main() {
-  float d = displacement(position);
-  vec3 displaced = position + normal * d;
-
-  // Rebuild the normal from two neighbouring points so lighting follows the bumps.
-  vec3 tangent = normalize(cross(normal, vec3(0.0, 1.0, 0.001)));
-  vec3 bitangent = normalize(cross(normal, tangent));
-  float e = 0.01;
-  vec3 a = position + tangent * e;
-  vec3 b = position + bitangent * e;
-  vec3 da = a + normalize(a) * displacement(a);
-  vec3 db = b + normalize(b) * displacement(b);
-  vec3 bentNormal = normalize(cross(da - displaced, db - displaced));
-
-  vec4 world = modelViewMatrix * vec4(displaced, 1.0);
-  vNormal = normalize(normalMatrix * bentNormal);
+  vec4 world = modelViewMatrix * vec4(position, 1.0);
+  vNormal = normalize(normalMatrix * normal);
   vPosition = -world.xyz;
   vObject = position;
-  vDisplacement = d;
+  vCoord = uv;
   gl_Position = projectionMatrix * world;
 }
 `
 
-// A pearl lit like a product shot. Its colour is real thin-film interference,
-// its shine a small studio reflected in the surface. uFade dissolves the solid
-// pearl into a thin bubble, so behind text only its rim and highlights remain.
+// A nautilus lit like a product shot. Its colour is real thin-film
+// interference, its shine a small studio reflected in the surface. vCoord.x
+// runs along the spiral, vCoord.y around the tube. uFade dissolves the solid
+// shell into a thin film, so behind text only its rim and highlights remain.
 export const fragmentShader = /* glsl */ `
 uniform vec3 uColorA;
 uniform vec3 uColorB;
@@ -113,12 +87,12 @@ uniform vec3 uColorC;
 uniform vec2 uPointer;
 uniform float uTime;
 uniform float uFade;
-uniform float uDetail;
+uniform float uTurbulence;
 
 varying vec3 vNormal;
 varying vec3 vPosition;
 varying vec3 vObject;
-varying float vDisplacement;
+varying vec2 vCoord;
 
 ${noise}
 ${dither}
@@ -130,7 +104,7 @@ vec3 interference(float cosine, float thickness) {
   return 0.5 - 0.5 * cos(phase);
 }
 
-// The room the pearl reflects: a dim gradient, a large softbox and a thin strip light.
+// The room the shell reflects: a dim gradient, a large softbox and a thin strip light.
 vec3 studio(vec3 ray, vec3 key) {
   vec3 room = mix(vec3(0.015, 0.02, 0.05), vec3(0.2, 0.2, 0.3), smoothstep(-0.5, 0.9, ray.y));
   float softbox = smoothstep(0.72, 0.9, dot(ray, normalize(vec3(-0.55, 0.65, 0.5))));
@@ -141,19 +115,28 @@ vec3 studio(vec3 ray, vec3 key) {
 
 void main() {
   vec3 view = normalize(vPosition);
-  vec3 normal = normalize(vNormal);
+  bool inside = !gl_FrontFacing;
+  vec3 normal = normalize(vNormal) * (inside ? -1.0 : 1.0);
 
-  // Warped noise bent into fine bands, like the layers of a real shell.
-  float drift = snoise(vObject * 1.1 * uDetail + vec3(uTime * 0.03));
-  float warp = drift + snoise(vObject * 2.6 * uDetail - vec3(uTime * 0.02)) * 0.35;
-  float bands = sin(warp * 26.0);
+  // Fine growth lines across the tube, faded out where they get thinner than a pixel.
+  float along = vCoord.x * 110.0;
+  float lines = sin(along * 6.28318) * (1.0 - smoothstep(0.12, 0.35, fwidth(along)));
 
-  // The slow part of those layers bends the reflections, like a liquid surface.
-  // The relief is measured on the unit sphere, so small pearls get the same shape.
+  // The flame bands of a real nautilus: wavy stripes from the axis outwards,
+  // strongest on the older whorls and gone near the opening.
+  float wave = sin(vCoord.y * 6.28318) * 0.9 + snoise(vObject * 1.7) * 0.6;
+  float flames = smoothstep(0.2, 0.9, sin(vCoord.x * 48.0 + wave)) * (1.0 - smoothstep(0.78, 0.98, vCoord.x));
+
+  // A slow drift through the layers keeps the colour alive without moving the shape.
+  float warp = snoise(vObject * 1.3 + vec3(uTime * 0.03)) + snoise(vObject * 3.1 - vec3(uTime * 0.02)) * 0.3;
+
+  // The growth lines and the drift bend the reflections, measured in object
+  // space so the relief keeps its look at any size on screen.
   vec3 dx = dFdx(vPosition);
   vec3 dy = dFdy(vPosition);
   float size = length(dx) / max(length(dFdx(vObject)), 0.00001);
-  float relief = warp * 0.022 * size;
+  // Behind text the ridges would only add glitter, so they fade with the shell.
+  float relief = (warp * 0.012 + lines * 0.001 * uFade) * size;
   vec3 r1 = cross(dy, normal);
   vec3 r2 = cross(normal, dx);
   float det = dot(dx, r1);
@@ -162,7 +145,8 @@ void main() {
   float facing = clamp(dot(normal, view), 0.0, 1.0);
   float fresnel = pow(1.0 - facing, 3.0);
 
-  vec3 film = interference(facing, 380.0 + warp * 110.0 + bands * 10.0 + vDisplacement * 500.0);
+  float thickness = 380.0 + warp * (70.0 + uTurbulence * 80.0) + flames * 110.0 + lines * 3.0;
+  vec3 film = interference(facing, thickness);
   vec3 palette = (uColorA * film.r + uColorB * film.g + uColorC * film.b) / max(film.r + film.g + film.b, 0.001);
   vec3 overtone = mix(film, palette, 0.6);
 
@@ -171,19 +155,21 @@ void main() {
   vec3 mirror = reflect(-view, normal);
   vec3 reflection = studio(mirror, key);
 
-  // A pale body shows through on the lit side; the film colours whatever it reflects.
-  vec3 body = mix(overtone * 0.75, vec3(0.9, 0.88, 0.94), wrap * wrap * 0.38) * mix(0.12, 1.0, wrap * wrap);
-  vec3 pearl = body + reflection * mix(overtone * 1.25, vec3(1.0), 0.6) * (0.32 + fresnel * 0.68) + overtone * fresnel * 0.5;
+  // A pale body shows through on the lit side; inside the opening it is almost
+  // pure mother of pearl. The film colours whatever the surface reflects.
+  float pale = inside ? 0.62 : 0.34;
+  vec3 body = mix(overtone * 0.75, vec3(0.9, 0.88, 0.94), wrap * wrap * pale) * mix(inside ? 0.3 : 0.12, 1.0, wrap * wrap);
+  vec3 shell = body + reflection * mix(overtone * 1.25, vec3(1.0), 0.6) * (0.32 + fresnel * 0.68) + overtone * fresnel * 0.5;
 
   float shine = dot(reflection, vec3(0.33));
-  float bubble = 0.02 + (bands * 0.5 + 0.5) * 0.02 + fresnel * 0.5 + smoothstep(0.4, 1.3, shine) * 0.3;
-  float alpha = mix(bubble, 1.0, smoothstep(0.32, 1.0, uFade));
-  gl_FragColor = vec4(pearl + dither(gl_FragCoord.xy) / 255.0, alpha + dither(gl_FragCoord.yx) / 255.0);
+  float ghost = 0.03 + flames * 0.03 + fresnel * 0.5 + smoothstep(0.4, 1.3, shine) * 0.3;
+  float alpha = mix(ghost, 1.0, smoothstep(0.32, 1.0, uFade));
+  gl_FragColor = vec4(shell + dither(gl_FragCoord.xy) / 255.0, alpha + dither(gl_FragCoord.yx) / 255.0);
 }
 `
 
-// A soft light around the pearl, so its edge melts into the page. Drawn on the
-// inside of a larger sphere: strongest behind the pearl, gone at the silhouette.
+// A soft light around the shell, so its edge melts into the page. Drawn on the
+// inside of a larger sphere: strongest behind the shell, gone at the silhouette.
 export const haloVertexShader = /* glsl */ `
 varying vec3 vNormal;
 varying vec3 vView;

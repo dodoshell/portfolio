@@ -8,6 +8,8 @@ export type Pull = {
   title: string
   state: PullState
   stars: number
+  // Only known when GitHub answered; the snapshot has no dates.
+  mergedAt: string | null
   summary: PullNote['summary']
 }
 
@@ -41,6 +43,7 @@ const fallback = (note: PullNote): Pull => ({
   number: note.number,
   url: `https://github.com/${note.repo}/pull/${note.number}`,
   ...note.fallback,
+  mergedAt: null,
   summary: note.summary,
 })
 
@@ -70,6 +73,7 @@ export async function getPulls(): Promise<Pull[]> {
         ...fallback(note),
         title: item.title,
         state: toState(item),
+        mergedAt: item.pull_request.merged_at,
         stars: stars.get(note.repo) ?? note.fallback.stars,
       }
     })
