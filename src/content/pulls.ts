@@ -635,4 +635,13 @@ export const pullNotes: PullNote[] = [
       it: 'Le violazioni dei livelli e i cicli di import indicavano solo i moduli coinvolti, quindi l\'import andava cercato a mano, e `pyscn check` segnalava la riga 1. Ora ognuno riporta il file e la riga dell\'import che lo causa.',
     },
   },
+  {
+    repo: 'unicef/adt-studio',
+    number: 1390,
+    fallback: { title: 'fix(studio): translate image upload refusals (#1388)', state: 'open', stars: 87 },
+    summary: {
+      en: 'When an image was refused on upload, Studio showed the reason in English whatever language the interface was in. The refusal now carries a code, and Studio shows the message in all six interface languages.',
+      it: 'Quando un\'immagine veniva rifiutata al caricamento, Studio mostrava il motivo in inglese, in qualunque lingua fosse l\'interfaccia. Ora il rifiuto porta un codice e Studio mostra il messaggio in tutte e sei le lingue dell\'interfaccia.',
+    },
+  },
 ]
