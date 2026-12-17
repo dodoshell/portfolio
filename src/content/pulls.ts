@@ -590,4 +590,13 @@ export const pullNotes: PullNote[] = [
       it: 'Quando la coda di scrittura su disco della cache KV in CPU si riempiva, un nuovo gruppo veniva scritto a metà e le sue pagine restavano bloccate per sempre, oppure si sovrascriveva la dimensione della coda. Ora un gruppo che non ci sta viene saltato e la coda rifiuta le scritture oltre la capienza.',
     },
   },
+  {
+    repo: 'eXist-db/exist',
+    number: 7185,
+    fallback: { title: '[bugfix] Put attributes of constructed documents in document order', state: 'open', stars: 474 },
+    summary: {
+      en: 'A union of elements and attributes of a document built in a query returned all the attributes first. Each attribute now comes right after its element and before its children, as in a stored document.',
+      it: 'L\'unione di elementi e attributi di un documento costruito in una query restituiva prima tutti gli attributi. Ora ogni attributo viene subito dopo il suo elemento e prima dei figli, come in un documento salvato.',
+    },
+  },
 ]
