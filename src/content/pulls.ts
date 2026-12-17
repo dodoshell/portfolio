@@ -539,7 +539,7 @@ export const pullNotes: PullNote[] = [
   {
     repo: 'mliebelt/pgn-viewer',
     number: 827,
-    fallback: { title: 'fix: publish the TypeScript declarations (#826)', state: 'open', stars: 188 },
+    fallback: { title: 'fix: publish the TypeScript declarations (#826)', state: 'merged', stars: 188 },
     summary: {
       en: 'The package promised TypeScript types but shipped none, so projects importing it got “could not find a declaration file”. The build now generates the declarations, and CI checks they are in the package.',
       it: 'Il pacchetto dichiarava i tipi TypeScript ma non li pubblicava, quindi chi lo importava riceveva “could not find a declaration file”. Ora il build genera le dichiarazioni e la CI controlla che siano nel pacchetto.',
