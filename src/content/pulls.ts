@@ -626,4 +626,13 @@ export const pullNotes: PullNote[] = [
       it: 'Il vincolo cumulative scartava soluzioni valide quando un\'attività poteva durare zero, quindi un\'ottimizzazione poteva restituire il valore migliore sbagliato. Ora un\'attività di durata 0 può iniziare o finire dentro un periodo occupato.',
     },
   },
+  {
+    repo: 'ludo-technologies/pyscn',
+    number: 906,
+    fallback: { title: 'feat(deps): report the import line of layer violations and cycle edges', state: 'open', stars: 1127 },
+    summary: {
+      en: 'Layer violations and import cycles named only the modules involved, so you had to hunt for the import yourself, and `pyscn check` pointed at line 1. Each one now carries the file and line of the import that causes it.',
+      it: 'Le violazioni dei livelli e i cicli di import indicavano solo i moduli coinvolti, quindi l\'import andava cercato a mano, e `pyscn check` segnalava la riga 1. Ora ognuno riporta il file e la riga dell\'import che lo causa.',
+    },
+  },
 ]
