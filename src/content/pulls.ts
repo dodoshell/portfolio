@@ -617,4 +617,13 @@ export const pullNotes: PullNote[] = [
       it: 'Dopo che convert zittiva il logger, la CLI non tornava al livello di partenza: un CDKTF_LOG_LEVEL sconosciuto la lasciava a mostrare solo gli errori, e il file di log perdeva i messaggi di debug. Ora torna al livello originale.',
     },
   },
+  {
+    repo: 'chocoteam/choco-solver',
+    number: 1318,
+    fallback: { title: 'Fix cumulative losing solutions with tasks of duration 0', state: 'open', stars: 783 },
+    summary: {
+      en: 'The cumulative constraint threw away valid solutions when a task could last zero time, so an optimization could report the wrong best value. A task of length 0 is now allowed to start or end inside a busy period.',
+      it: 'Il vincolo cumulative scartava soluzioni valide quando un\'attività poteva durare zero, quindi un\'ottimizzazione poteva restituire il valore migliore sbagliato. Ora un\'attività di durata 0 può iniziare o finire dentro un periodo occupato.',
+    },
+  },
 ]
