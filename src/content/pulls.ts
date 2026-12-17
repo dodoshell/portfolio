@@ -581,4 +581,13 @@ export const pullNotes: PullNote[] = [
       it: 'La classificazione dei test ignorava i nuovi file di configurazione TOML di pytest 9, quindi un modulo di produzione con nome da test fuori dai percorsi configurati veniva indicizzato come test. Ora li legge con la stessa precedenza di pytest 9.',
     },
   },
+  {
+    repo: 'ModelTC/LightLLM',
+    number: 1872,
+    fallback: { title: 'fix(cache): bound offload queue writes and skip disk offload when full', state: 'open', stars: 4385 },
+    summary: {
+      en: 'When the disk offload queue of the CPU KV cache filled up, a new batch was half-written and its pages stayed pinned forever, or the queue size itself got overwritten. A batch that does not fit is now skipped, and the queue refuses writes past its capacity.',
+      it: 'Quando la coda di scrittura su disco della cache KV in CPU si riempiva, un nuovo gruppo veniva scritto a metà e le sue pagine restavano bloccate per sempre, oppure si sovrascriveva la dimensione della coda. Ora un gruppo che non ci sta viene saltato e la coda rifiuta le scritture oltre la capienza.',
+    },
+  },
 ]
