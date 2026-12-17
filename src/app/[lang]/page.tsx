@@ -185,6 +185,10 @@ const formatStars = (stars: number, lang: Locale) =>
 
 type RepoGroup = { repo: string; stars: number; pulls: Pull[]; merged: number; open: number }
 
+// The projects with the most work get a full row; the rest fold into a
+// short one-line list behind a button, so the section doesn't run on forever.
+const featuredCount = 6
+
 // The projects with the most accepted work come first; inside one, accepted
 // pull requests come before the ones still in review, newest first.
 function groupByRepo(pulls: Pull[]): RepoGroup[] {
@@ -254,7 +258,8 @@ function Marquee({ names }: { names: string[] }) {
 async function Upstream({ lang, dict }: { lang: Locale; dict: Dictionary['upstream'] }) {
   const pulls = await getPulls()
   const groups = groupByRepo(pulls)
-  const label = { merged: dict.merged, open: dict.open, closed: dict.closed }
+  const featured = groups.slice(0, featuredCount)
+  const rest = groups.slice(featuredCount)
   const stats = [
     { value: pulls.filter((pull) => pull.state === 'merged').length, label: dict.stats.merged },
     { value: pulls.filter((pull) => pull.state === 'open').length, label: dict.stats.open },
@@ -283,56 +288,111 @@ async function Upstream({ lang, dict }: { lang: Locale; dict: Dictionary['upstre
       </dl>
 
       <ul className="border-t border-nacre/10">
-        {groups.map((group) => (
-          <li key={group.repo} className="border-b border-nacre/10">
-            <details className="group/repo">
-              <summary className="group/summary grid cursor-pointer list-none grid-cols-[minmax(0,1fr)_auto] items-center gap-x-6 gap-y-3 py-6 md:grid-cols-[minmax(0,4fr)_minmax(0,3fr)_minmax(0,3fr)_auto] [&::-webkit-details-marker]:hidden">
-                <div className="min-w-0">
-                  <p className="display text-[clamp(1.5rem,2.6vw,2rem)] font-semibold break-words transition-colors group-hover/summary:text-iris">
-                    {group.repo.split('/')[1]}
-                  </p>
-                  <p className="mt-1.5 text-sm text-mist">
-                    {group.repo.split('/')[0]}, {formatStars(group.stars, lang)} {dict.stars}
-                  </p>
-                </div>
-                <span
-                  aria-hidden
-                  className="col-start-2 row-start-1 text-2xl leading-none text-mist transition-transform group-open/repo:rotate-45 md:col-start-4 motion-reduce:transition-none"
-                >
-                  +
-                </span>
-                <div aria-hidden className="col-span-2 flex flex-wrap gap-1.5 md:col-span-1">
-                  {group.pulls.map((pull) => (
-                    <span key={pull.number} className={`pearl pearl-${pull.state}`} />
-                  ))}
-                </div>
-                <p className="col-span-2 text-sm text-nacre/80 md:col-span-1">{counts(group)}</p>
-              </summary>
-
-              <ul className="flex flex-col gap-8 pt-2 pb-10 md:pl-[8%]">
-                {group.pulls.map((pull) => (
-                  <li key={pull.number}>
-                    <a href={pull.url} className="group/pull block max-w-[72ch]">
-                      <p className="flex flex-wrap items-center gap-3">
-                        <span className="display text-xl font-semibold transition-colors group-hover/pull:text-iris">
-                          #{pull.number}
-                        </span>
-                        <span className={`rounded-full px-3 py-1 text-xs font-medium ${stateStyle[pull.state]}`}>
-                          {label[pull.state]}
-                        </span>
-                      </p>
-                      <p className="mt-3 text-nacre/90">{pull.summary[lang]}</p>
-                      <p className="mt-2 font-mono text-sm break-words text-mist">{pull.title}</p>
-                      <span className="sr-only">{dict.viewPr}</span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </details>
-          </li>
+        {featured.map((group) => (
+          <RepoRow key={group.repo} group={group} lang={lang} dict={dict} counts={counts(group)} />
         ))}
       </ul>
+
+      {rest.length > 0 && (
+        <details className="group/more">
+          <summary className="mt-10 inline-flex cursor-pointer list-none items-center gap-3 rounded-full border border-nacre/25 px-6 py-3 text-nacre transition-colors hover:border-iris/70 [&::-webkit-details-marker]:hidden">
+            <span className="group-open/more:hidden">{dict.more[rest.length === 1 ? 0 : 1].replace('{n}', String(rest.length))}</span>
+            <span className="hidden group-open/more:inline">{dict.less}</span>
+            <span
+              aria-hidden
+              className="text-lg leading-none text-mist transition-transform group-open/more:rotate-45 motion-reduce:transition-none"
+            >
+              +
+            </span>
+          </summary>
+          <ul className="mt-8 border-t border-nacre/10">
+            {rest.map((group) => (
+              <RepoRow key={group.repo} group={group} lang={lang} dict={dict} counts={counts(group)} compact />
+            ))}
+          </ul>
+        </details>
+      )}
     </UpstreamShell>
+  )
+}
+
+function RepoRow({
+  group,
+  lang,
+  dict,
+  counts,
+  compact = false,
+}: {
+  group: RepoGroup
+  lang: Locale
+  dict: Dictionary['upstream']
+  counts: string
+  compact?: boolean
+}) {
+  const [owner, name] = group.repo.split('/')
+  const label = { merged: dict.merged, open: dict.open, closed: dict.closed }
+
+  return (
+    <li className="border-b border-nacre/10">
+      <details className="group/repo">
+        <summary
+          className={`group/summary grid cursor-pointer list-none grid-cols-[minmax(0,1fr)_auto] items-center gap-x-6 md:grid-cols-[minmax(0,4fr)_minmax(0,3fr)_minmax(0,3fr)_auto] [&::-webkit-details-marker]:hidden ${compact ? 'gap-y-2 py-4' : 'gap-y-3 py-6'}`}
+        >
+          {compact ? (
+            <p className="min-w-0 break-words">
+              <span className="text-lg font-semibold transition-colors group-hover/summary:text-iris">{name}</span>
+              <span className="ml-3 text-sm text-mist">
+                {owner}, {formatStars(group.stars, lang)} {dict.stars}
+              </span>
+            </p>
+          ) : (
+            <div className="min-w-0">
+              <p className="display text-[clamp(1.5rem,2.6vw,2rem)] font-semibold break-words transition-colors group-hover/summary:text-iris">
+                {name}
+              </p>
+              <p className="mt-1.5 text-sm text-mist">
+                {owner}, {formatStars(group.stars, lang)} {dict.stars}
+              </p>
+            </div>
+          )}
+          <span
+            aria-hidden
+            className={`col-start-2 row-start-1 leading-none text-mist transition-transform group-open/repo:rotate-45 md:col-start-4 motion-reduce:transition-none ${compact ? 'text-xl' : 'text-2xl'}`}
+          >
+            +
+          </span>
+          <div
+            aria-hidden
+            className={`col-span-2 flex flex-wrap gap-1.5 md:col-span-1 ${compact ? 'max-md:hidden' : ''}`}
+          >
+            {group.pulls.map((pull) => (
+              <span key={pull.number} className={`pearl pearl-${pull.state}`} />
+            ))}
+          </div>
+          <p className="col-span-2 text-sm text-nacre/80 md:col-span-1">{counts}</p>
+        </summary>
+
+        <ul className={`flex flex-col md:pl-[8%] ${compact ? 'gap-6 pt-1 pb-8' : 'gap-8 pt-2 pb-10'}`}>
+          {group.pulls.map((pull) => (
+            <li key={pull.number}>
+              <a href={pull.url} className="group/pull block max-w-[72ch]">
+                <p className="flex flex-wrap items-center gap-3">
+                  <span className="display text-xl font-semibold transition-colors group-hover/pull:text-iris">
+                    #{pull.number}
+                  </span>
+                  <span className={`rounded-full px-3 py-1 text-xs font-medium ${stateStyle[pull.state]}`}>
+                    {label[pull.state]}
+                  </span>
+                </p>
+                <p className="mt-3 text-nacre/90">{pull.summary[lang]}</p>
+                <p className="mt-2 font-mono text-sm break-words text-mist">{pull.title}</p>
+                <span className="sr-only">{dict.viewPr}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </details>
+    </li>
   )
 }
 

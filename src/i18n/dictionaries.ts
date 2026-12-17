@@ -81,6 +81,8 @@ const en = {
       stars: 'GitHub stars across those projects',
     },
     count: { merged: ['merged', 'merged'], open: ['in review', 'in review'] },
+    more: ['Show 1 more project', 'Show {n} more projects'],
+    less: 'Show fewer projects',
   },
   process: {
     heading: 'How I work on a bug',
@@ -194,6 +196,8 @@ const it: Dictionary = {
       stars: 'stelle GitHub di quei progetti',
     },
     count: { merged: ['accettata', 'accettate'], open: ['in revisione', 'in revisione'] },
+    more: ['Mostra un altro progetto', 'Mostra altri {n} progetti'],
+    less: 'Mostra meno progetti',
   },
   process: {
     heading: 'Come lavoro su un bug',
