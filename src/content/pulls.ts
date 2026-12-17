@@ -575,7 +575,7 @@ export const pullNotes: PullNote[] = [
   {
     repo: 'repowise-dev/repowise',
     number: 7458,
-    fallback: { title: "fix(core): read pytest 9's pytest.toml, .pytest.toml and [tool.pytest]", state: 'open', stars: 8619 },
+    fallback: { title: "fix(core): read pytest 9's pytest.toml, .pytest.toml and [tool.pytest]", state: 'merged', stars: 8619 },
     summary: {
       en: "Test classification ignored pytest 9's new TOML config files, so a test-shaped production module outside the configured test paths was indexed as a test. It now reads them with pytest 9's precedence.",
       it: 'La classificazione dei test ignorava i nuovi file di configurazione TOML di pytest 9, quindi un modulo di produzione con nome da test fuori dai percorsi configurati veniva indicizzato come test. Ora li legge con la stessa precedenza di pytest 9.',
