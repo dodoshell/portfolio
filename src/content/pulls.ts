@@ -671,4 +671,13 @@ export const pullNotes: PullNote[] = [
       it: 'Nelle app con VueUse 15, avvisi e toast mostrati con un semplice valore acceso/spento si nascondevano subito, perché il conto alla rovescia ignorava opzioni rimosse in VueUse 15. Ora il conto alla rovescia imposta da sé il proprio timer, e restano visibili sia con VueUse 14 sia con la 15.',
     },
   },
+  {
+    repo: 'apache/nullaway',
+    number: 2267,
+    fallback: { title: 'Do not trust array-element null checks inside lambdas and anonymous classes', state: 'open', stars: 4152 },
+    summary: {
+      en: 'NullAway trusted a null check on an element of a final array inside a lambda or anonymous class that ran later, so it missed a null dereference when the element or the index had changed in between. The check is no longer carried over, as was already the case for non-final arrays.',
+      it: 'NullAway si fidava di un controllo sui null fatto su un elemento di un array final anche dentro una lambda o una classe anonima eseguita dopo, e così non segnalava la dereferenziazione di un null se nel frattempo l\'elemento o l\'indice erano cambiati. Ora il controllo non viene più portato dentro, come già succedeva per gli array non final.',
+    },
+  },
 ]
