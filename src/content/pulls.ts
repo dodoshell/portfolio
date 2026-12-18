@@ -593,7 +593,7 @@ export const pullNotes: PullNote[] = [
   {
     repo: 'eXist-db/exist',
     number: 7185,
-    fallback: { title: '[bugfix] Put attributes of constructed documents in document order', state: 'open', stars: 474 },
+    fallback: { title: '[bugfix] Put attributes of constructed documents in document order', state: 'merged', stars: 474 },
     summary: {
       en: 'A union of elements and attributes of a document built in a query returned all the attributes first. Each attribute now comes right after its element and before its children, as in a stored document.',
       it: 'L\'unione di elementi e attributi di un documento costruito in una query restituiva prima tutti gli attributi. Ora ogni attributo viene subito dopo il suo elemento e prima dei figli, come in un documento salvato.',
