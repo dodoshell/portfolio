@@ -698,4 +698,13 @@ export const pullNotes: PullNote[] = [
       it: 'Nell\'editor dei canali NXDN la scelta della codifica dei nomi di chi parla non veniva mai salvata e la casella mostrava la scelta dell\'ultimo canale aperto, così l\'impostazione sembrava valere per tutti i canali. Ora l\'editor mostra la codifica di ciascun canale e la salva insieme alle altre impostazioni.',
     },
   },
+  {
+    repo: 'unicef/adt-studio',
+    number: 1391,
+    fallback: { title: 'fix(api): walk JPEG segments and check IHDR when reading upload sizes (#1387)', state: 'open', stars: 88 },
+    summary: {
+      en: 'Uploading an image could store a wrong or nonsense size: a JPEG\'s size was taken from the first matching bytes anywhere in the file, such as inside an EXIF thumbnail, and a PNG\'s without checking its header. The size is now read from the real image header, and a file whose size can\'t be read is refused.',
+      it: 'Caricando un\'immagine poteva essere salvata una dimensione sbagliata o senza senso: per i JPEG veniva presa dai primi byte compatibili trovati nel file, anche dentro una miniatura EXIF, e per i PNG senza controllarne l\'intestazione. Ora la dimensione viene letta dalla vera intestazione dell\'immagine, e un file di cui non si riesce a leggerla viene rifiutato.',
+    },
+  },
 ]
