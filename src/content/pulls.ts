@@ -512,7 +512,7 @@ export const pullNotes: PullNote[] = [
   {
     repo: 'ludo-technologies/pyscn',
     number: 905,
-    fallback: { title: 'fix(parser): keep the expression after yield from', state: 'open', stars: 1126 },
+    fallback: { title: 'fix(parser): keep the expression after yield from', state: 'merged', stars: 1126 },
     summary: {
       en: 'Everything after `yield from` was invisible to the analyzer, so generator-style classes looked split into unrelated parts and their complexity was undercounted. The expression after `yield from` is now analyzed like the one after `return`.',
       it: 'Tutto ciò che seguiva `yield from` era invisibile all’analizzatore, così le classi scritte con generatori sembravano divise in parti scollegate e la loro complessità risultava più bassa. Ora l’espressione dopo `yield from` viene analizzata come quella dopo `return`.',
@@ -638,7 +638,7 @@ export const pullNotes: PullNote[] = [
   {
     repo: 'unicef/adt-studio',
     number: 1390,
-    fallback: { title: 'fix(studio): translate image upload refusals (#1388)', state: 'open', stars: 87 },
+    fallback: { title: 'fix(studio): translate image upload refusals (#1388)', state: 'merged', stars: 87 },
     summary: {
       en: 'When an image was refused on upload, Studio showed the reason in English whatever language the interface was in. The refusal now carries a code, and Studio shows the message in all six interface languages.',
       it: 'Quando un\'immagine veniva rifiutata al caricamento, Studio mostrava il motivo in inglese, in qualunque lingua fosse l\'interfaccia. Ora il rifiuto porta un codice e Studio mostra il messaggio in tutte e sei le lingue dell\'interfaccia.',
