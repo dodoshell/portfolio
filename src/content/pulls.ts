@@ -689,4 +689,13 @@ export const pullNotes: PullNote[] = [
       it: 'Nell\'editor delle mappe, un oggetto che blocca il passaggio non si poteva posare o spostare sopra un\'area riunione o una scrivania personale, perché le celle segnate per far girare il percorso intorno a quelle aree contavano come occupate. Ora contano come libere, mentre muri, altri oggetti e aree bloccate continuano a bloccare.',
     },
   },
+  {
+    repo: 'DSheirer/sdrtrunk',
+    number: 3025,
+    fallback: { title: '#3020 NXDN channel editor loads and saves the talker alias encoding', state: 'open', stars: 2273 },
+    summary: {
+      en: 'In the NXDN channel editor, the talker alias encoding choice was never saved and the box kept showing the last channel\'s choice, so the setting looked shared by every channel. The editor now shows each channel\'s own encoding and saves the choice with the other settings.',
+      it: 'Nell\'editor dei canali NXDN la scelta della codifica dei nomi di chi parla non veniva mai salvata e la casella mostrava la scelta dell\'ultimo canale aperto, così l\'impostazione sembrava valere per tutti i canali. Ora l\'editor mostra la codifica di ciascun canale e la salva insieme alle altre impostazioni.',
+    },
+  },
 ]
