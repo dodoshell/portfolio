@@ -644,4 +644,13 @@ export const pullNotes: PullNote[] = [
       it: 'Quando un\'immagine veniva rifiutata al caricamento, Studio mostrava il motivo in inglese, in qualunque lingua fosse l\'interfaccia. Ora il rifiuto porta un codice e Studio mostra il messaggio in tutte e sei le lingue dell\'interfaccia.',
     },
   },
+  {
+    repo: 'eXist-db/exist',
+    number: 7188,
+    fallback: { title: '[bugfix] Put stored nodes of a sequence path step in document order', state: 'open', stars: 474 },
+    summary: {
+      en: 'On a document stored in the database, a path step listing several expressions, such as a/(b, @n), returned the nodes in the order they were written. It now returns them in document order, as it already did for documents built in a query.',
+      it: 'Su un documento salvato nel database, un passo di percorso con più espressioni, come a/(b, @n), restituiva i nodi nell\'ordine in cui erano scritti. Ora li restituisce nell\'ordine del documento, come già succedeva per i documenti costruiti in una query.',
+    },
+  },
 ]
