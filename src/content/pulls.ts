@@ -680,4 +680,13 @@ export const pullNotes: PullNote[] = [
       it: 'NullAway si fidava di un controllo sui null fatto su un elemento di un array final anche dentro una lambda o una classe anonima eseguita dopo, e così non segnalava la dereferenziazione di un null se nel frattempo l\'elemento o l\'indice erano cambiati. Ora il controllo non viene più portato dentro, come già succedeva per gli array non final.',
     },
   },
+  {
+    repo: 'workadventure/workadventure',
+    number: 7273,
+    fallback: { title: 'fix(map-editor): let a colliding entity be placed over a meeting or desk area', state: 'open', stars: 5996 },
+    summary: {
+      en: 'In the map editor, an object that blocks movement could not be placed or moved onto a meeting or personal desk area, because the tiles marked to steer pathfinding around those areas counted as occupied. They now count as free, while walls, other objects and locked areas still block.',
+      it: 'Nell\'editor delle mappe, un oggetto che blocca il passaggio non si poteva posare o spostare sopra un\'area riunione o una scrivania personale, perché le celle segnate per far girare il percorso intorno a quelle aree contavano come occupate. Ora contano come libere, mentre muri, altri oggetti e aree bloccate continuano a bloccare.',
+    },
+  },
 ]
