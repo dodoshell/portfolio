@@ -707,4 +707,13 @@ export const pullNotes: PullNote[] = [
       it: 'Caricando un\'immagine poteva essere salvata una dimensione sbagliata o senza senso: per i JPEG veniva presa dai primi byte compatibili trovati nel file, anche dentro una miniatura EXIF, e per i PNG senza controllarne l\'intestazione. Ora la dimensione viene letta dalla vera intestazione dell\'immagine, e un file di cui non si riesce a leggerla viene rifiutato.',
     },
   },
+  {
+    repo: 'docling-project/docling',
+    number: 6041,
+    fallback: { title: 'fix(xlsx): round percentages the same way at any Decimal precision', state: 'open', stars: 72155 },
+    summary: {
+      en: 'When converting Excel files, a percentage could be rounded differently depending on the number precision set by the program using docling: 12.345% became 12.34% instead of 12.35%. Percentages are now rounded the same way at any precision.',
+      it: 'Convertendo file Excel, una percentuale poteva essere arrotondata in modo diverso a seconda della precisione numerica impostata dal programma che usa docling: 12,345% diventava 12,34% invece di 12,35%. Ora le percentuali vengono arrotondate sempre allo stesso modo.',
+    },
+  },
 ]
