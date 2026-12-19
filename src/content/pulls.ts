@@ -725,4 +725,13 @@ export const pullNotes: PullNote[] = [
       it: 'L\'adattatore admin di ioBroker si chiudeva quando una risposta dell\'assistente, della ricerca nei log o del controllo di salute arrivava per una scheda del browser appena chiusa o ricaricata. Ora la risposta viene scartata con un avviso e admin resta attivo.',
     },
   },
+  {
+    repo: 'eXist-db/exist',
+    number: 7193,
+    fallback: { title: '[bugfix] Make a simple map in a predicate select its context nodes', state: 'open', stars: 474 },
+    summary: {
+      en: 'On documents stored in the database, a filter that used the simple map operator, such as wrap/*[t ! .], also returned the nodes the map produced, or only those. It now selects the same nodes as on the same XML in memory.',
+      it: 'Sui documenti salvati nel database, un filtro che usava l\'operatore di mappa semplice, come wrap/*[t ! .], restituiva anche i nodi prodotti dalla mappa, o solo quelli. Ora seleziona gli stessi nodi che si ottengono sullo stesso XML in memoria.',
+    },
+  },
 ]
