@@ -665,7 +665,7 @@ export const pullNotes: PullNote[] = [
   {
     repo: 'bootstrap-vue-next/bootstrap-vue-next',
     number: 3404,
-    fallback: { title: 'fix(useCountdown): stop BAlert and BToast hiding themselves with @vueuse/core 15', state: 'open', stars: 1299 },
+    fallback: { title: 'fix(useCountdown): stop BAlert and BToast hiding themselves with @vueuse/core 15', state: 'merged', stars: 1299 },
     summary: {
       en: 'In apps using VueUse 15, alerts and toasts shown with a plain on/off value hid themselves right away, because the countdown ignored options that VueUse 15 removed. The countdown now sets up its timer itself, so they stay visible on VueUse 14 and 15.',
       it: 'Nelle app con VueUse 15, avvisi e toast mostrati con un semplice valore acceso/spento si nascondevano subito, perché il conto alla rovescia ignorava opzioni rimosse in VueUse 15. Ora il conto alla rovescia imposta da sé il proprio timer, e restano visibili sia con VueUse 14 sia con la 15.',
