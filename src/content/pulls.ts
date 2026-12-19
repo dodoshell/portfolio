@@ -743,4 +743,13 @@ export const pullNotes: PullNote[] = [
       it: 'Se un solo UniFi Intercom Viewer riportava un identificativo anonimo che non è un UUID, il server Protect non riusciva proprio a collegarsi e ogni aggiornamento falliva. Ora quell\'identificativo viene ignorato, e la console si collega e tutto il resto funziona.',
     },
   },
+  {
+    repo: 'DSheirer/sdrtrunk',
+    number: 3033,
+    fallback: { title: '#3021 Web server Aliases tab uses Category instead of Group', state: 'open', stars: 2276 },
+    summary: {
+      en: 'The desktop app had started calling an alias group a category, but the web server\'s Aliases tab still said Group in the table, the editor and the search box. It now says Category, like the desktop app.',
+      it: 'L\'app desktop aveva iniziato a chiamare categoria il gruppo di un alias, ma la scheda Alias del server web diceva ancora Group nella tabella, nell\'editor e nella ricerca. Ora dice Category, come l\'app desktop.',
+    },
+  },
 ]
