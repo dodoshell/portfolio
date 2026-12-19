@@ -530,7 +530,7 @@ export const pullNotes: PullNote[] = [
   {
     repo: 'open-constructs/cdk-terrain',
     number: 671,
-    fallback: { title: 'fix(cli): keep the version probes quiet when terraform is missing', state: 'open', stars: 289 },
+    fallback: { title: 'fix(cli): keep the version probes quiet when terraform is missing', state: 'merged', stars: 289 },
     summary: {
       en: 'With no terraform installed, every command, even synth, printed error lines and a link to HashiCorp’s install page before the real “Could not find terraform” message. Those lines now go to the debug log, and the real error comes first.',
       it: 'Senza terraform installato, ogni comando, anche synth, stampava righe di errore e un link alla pagina di installazione di HashiCorp prima del vero messaggio “Could not find terraform”. Ora quelle righe finiscono nel log di debug e l’errore vero arriva subito.',
@@ -611,7 +611,7 @@ export const pullNotes: PullNote[] = [
   {
     repo: 'open-constructs/cdk-terrain',
     number: 675,
-    fallback: { title: 'fix(cli): restore the starting log level after convert', state: 'open', stars: 289 },
+    fallback: { title: 'fix(cli): restore the starting log level after convert', state: 'merged', stars: 289 },
     summary: {
       en: 'After convert silenced the logger, the CLI did not go back to the level it started with: an unknown CDKTF_LOG_LEVEL left it showing only errors, and the file log lost its debug messages. It now restores the original level.',
       it: 'Dopo che convert zittiva il logger, la CLI non tornava al livello di partenza: un CDKTF_LOG_LEVEL sconosciuto la lasciava a mostrare solo gli errori, e il file di log perdeva i messaggi di debug. Ora torna al livello originale.',
