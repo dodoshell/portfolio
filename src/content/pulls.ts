@@ -719,7 +719,7 @@ export const pullNotes: PullNote[] = [
   {
     repo: 'ioBroker/ioBroker.admin',
     number: 3826,
-    fallback: { title: 'Admin no longer stops when the answer for a closed tab cannot be delivered', state: 'open', stars: 299 },
+    fallback: { title: 'Admin no longer stops when the answer for a closed tab cannot be delivered', state: 'merged', stars: 299 },
     summary: {
       en: 'The ioBroker admin adapter crashed when an answer from the assistant, the log search or the health check arrived for a browser tab that had just been closed or reloaded. Now the answer is dropped with a warning and admin keeps running.',
       it: 'L\'adattatore admin di ioBroker si chiudeva quando una risposta dell\'assistente, della ricerca nei log o del controllo di salute arrivava per una scheda del browser appena chiusa o ricaricata. Ora la risposta viene scartata con un avviso e admin resta attivo.',
