@@ -752,4 +752,13 @@ export const pullNotes: PullNote[] = [
       it: 'L\'app desktop aveva iniziato a chiamare categoria il gruppo di un alias, ma la scheda Alias del server web diceva ancora Group nella tabella, nell\'editor e nella ricerca. Ora dice Category, come l\'app desktop.',
     },
   },
+  {
+    repo: 'workadventure/workadventure',
+    number: 7278,
+    fallback: { title: "fix(play): don't keep the megaphone role of an area left before its space is joined", state: 'open', stars: 5998 },
+    summary: {
+      en: 'Leaving a megaphone podium or audience area before its space was joined left the role on: the "Waiting for speaker" box stayed and no bubble could start until a reload. The join is now cancelled when the area is left.',
+      it: 'Uscendo da un palco o da un\'area pubblico del megafono prima che lo spazio fosse raggiunto, il ruolo restava attivo: il riquadro "Waiting for speaker" non spariva e non si poteva avviare nessuna bolla fino a ricaricare la pagina. Ora l\'ingresso viene annullato quando si lascia l\'area.',
+    },
+  },
 ]
