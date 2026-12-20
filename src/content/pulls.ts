@@ -770,4 +770,13 @@ export const pullNotes: PullNote[] = [
       it: 'A ogni release pubblicata, il workflow degli SBOM provava ad allegare un file alla release senza averne il permesso, e si fermava prima di produrre i suoi report. Ora tiene gli SBOM solo come artifact del workflow, perché quelli firmati li pubblica già il workflow di release.',
     },
   },
+  {
+    repo: 'unicef/adt-studio',
+    number: 1392,
+    fallback: { title: 'fix(studio): name the output on each Speech review chip (#1382)', state: 'open', stars: 88 },
+    summary: {
+      en: 'In the Speech view, the audio and word-timing review chips on a row both read just "Needs review", so you could not tell which was which. Each chip now names its output, such as "Audio: Needs review".',
+      it: 'Nella vista Speech, i chip di revisione dell\'audio e dei tempi delle parole di una riga dicevano entrambi solo "Needs review", e non si capiva quale fosse quale. Ora ogni chip indica il suo output, per esempio "Audio: Needs review".',
+    },
+  },
 ]
