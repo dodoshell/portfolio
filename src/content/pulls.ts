@@ -761,4 +761,13 @@ export const pullNotes: PullNote[] = [
       it: 'Uscendo da un palco o da un\'area pubblico del megafono prima che lo spazio fosse raggiunto, il ruolo restava attivo: il riquadro "Waiting for speaker" non spariva e non si poteva avviare nessuna bolla fino a ricaricare la pagina. Ora l\'ingresso viene annullato quando si lascia l\'area.',
     },
   },
+  {
+    repo: 'LearningCircuit/local-deep-research',
+    number: 11407,
+    fallback: { title: 'ci: stop the standalone SBOM workflow from uploading release assets', state: 'open', stars: 9836 },
+    summary: {
+      en: 'On every published release the SBOM workflow tried to attach a file to the release without permission to do so, and stopped before producing its reports. It now only keeps the SBOMs as workflow artifacts, since the release workflow already publishes the signed ones.',
+      it: 'A ogni release pubblicata, il workflow degli SBOM provava ad allegare un file alla release senza averne il permesso, e si fermava prima di produrre i suoi report. Ora tiene gli SBOM solo come artifact del workflow, perché quelli firmati li pubblica già il workflow di release.',
+    },
+  },
 ]
