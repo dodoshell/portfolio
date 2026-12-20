@@ -755,7 +755,7 @@ export const pullNotes: PullNote[] = [
   {
     repo: 'workadventure/workadventure',
     number: 7278,
-    fallback: { title: "fix(play): don't keep the megaphone role of an area left before its space is joined", state: 'open', stars: 5998 },
+    fallback: { title: "fix(play): don't keep the megaphone role of an area left before its space is joined", state: 'merged', stars: 5998 },
     summary: {
       en: 'Leaving a megaphone podium or audience area before its space was joined left the role on: the "Waiting for speaker" box stayed and no bubble could start until a reload. The join is now cancelled when the area is left.',
       it: 'Uscendo da un palco o da un\'area pubblico del megafono prima che lo spazio fosse raggiunto, il ruolo restava attivo: il riquadro "Waiting for speaker" non spariva e non si poteva avviare nessuna bolla fino a ricaricare la pagina. Ora l\'ingresso viene annullato quando si lascia l\'area.',
@@ -764,7 +764,7 @@ export const pullNotes: PullNote[] = [
   {
     repo: 'LearningCircuit/local-deep-research',
     number: 11407,
-    fallback: { title: 'ci: stop the standalone SBOM workflow from uploading release assets', state: 'open', stars: 9836 },
+    fallback: { title: 'ci: stop the standalone SBOM workflow from uploading release assets', state: 'merged', stars: 9836 },
     summary: {
       en: 'On every published release the SBOM workflow tried to attach a file to the release without permission to do so, and stopped before producing its reports. It now only keeps the SBOMs as workflow artifacts, since the release workflow already publishes the signed ones.',
       it: 'A ogni release pubblicata, il workflow degli SBOM provava ad allegare un file alla release senza averne il permesso, e si fermava prima di produrre i suoi report. Ora tiene gli SBOM solo come artifact del workflow, perché quelli firmati li pubblica già il workflow di release.',
