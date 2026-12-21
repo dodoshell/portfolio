@@ -788,4 +788,13 @@ export const pullNotes: PullNote[] = [
       it: 'Quando i test giravano su un JDK più vecchio di quello di Maven, una dipendenza con il descrittore di modulo solo per le versioni di Java più recenti restava fuori dal module path, e i test non partivano. Ora Surefire risolve il module path per la versione di Java che esegue davvero i test.',
     },
   },
+  {
+    repo: 'econ-ark/HARK',
+    number: 1950,
+    fallback: { title: 'Draw MarkovProcess\'s iid transitions with one call to the RNG', state: 'open', stars: 409 },
+    summary: {
+      en: 'Simulating agents that switch between Markov states drew each agent\'s next state with a separate random-number call, which made a 10,000-agent simulation take about 20 seconds. The draws now happen in one batch, about 30 times faster overall, and give exactly the same numbers as before.',
+      it: 'Nelle simulazioni con agenti che passano da uno stato di Markov all\'altro, lo stato successivo di ogni agente veniva estratto con una chiamata separata al generatore casuale, e una simulazione con 10.000 agenti richiedeva circa 20 secondi. Ora le estrazioni avvengono in un solo blocco, circa 30 volte più veloce nel complesso, con esattamente gli stessi numeri di prima.',
+    },
+  },
 ]
