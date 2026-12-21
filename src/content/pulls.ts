@@ -602,7 +602,7 @@ export const pullNotes: PullNote[] = [
   {
     repo: 'DIGI-UW/OpenELIS-Global-2',
     number: 5564,
-    fallback: { title: 'fix(qc): keep the rolling window size when a control lot is saved and reopened (#5210)', state: 'open', stars: 311 },
+    fallback: { title: 'fix(qc): keep the rolling window size when a control lot is saved and reopened (#5210)', state: 'merged', stars: 311 },
     summary: {
       en: 'A QC control lot with the Rolling Window method always reopened with a window of 20 and was saved with the wrong value. The form now shows and saves the window size the lot was set up with.',
       it: 'Un lotto di controllo QC con il metodo Rolling Window si riapriva sempre con una finestra di 20 e veniva salvato con il valore sbagliato. Ora il modulo mostra e salva la dimensione con cui il lotto era stato impostato.',
