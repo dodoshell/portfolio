@@ -779,4 +779,13 @@ export const pullNotes: PullNote[] = [
       it: 'Nella vista Speech, i chip di revisione dell\'audio e dei tempi delle parole di una riga dicevano entrambi solo "Needs review", e non si capiva quale fosse quale. Ora ogni chip indica il suo output, per esempio "Audio: Needs review".',
     },
   },
+  {
+    repo: 'apache/maven-surefire',
+    number: 3689,
+    fallback: { title: 'Fix #3687: resolve the module path for the Java version running the tests', state: 'open', stars: 471 },
+    summary: {
+      en: 'When the tests ran on an older JDK than Maven, a dependency shipping its module descriptor only for newer Java versions was left off the module path, and the tests failed to start. Surefire now resolves the module path for the Java version that actually runs the tests.',
+      it: 'Quando i test giravano su un JDK più vecchio di quello di Maven, una dipendenza con il descrittore di modulo solo per le versioni di Java più recenti restava fuori dal module path, e i test non partivano. Ora Surefire risolve il module path per la versione di Java che esegue davvero i test.',
+    },
+  },
 ]
