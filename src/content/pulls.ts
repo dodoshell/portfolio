@@ -737,7 +737,7 @@ export const pullNotes: PullNote[] = [
   {
     repo: 'sirkirby/unifi-mcp',
     number: 1324,
-    fallback: { title: 'fix(core): connect to Protect when a device reports a malformed anonymousDeviceId', state: 'open', stars: 1319 },
+    fallback: { title: 'fix(core): connect to Protect when a device reports a malformed anonymousDeviceId', state: 'merged', stars: 1319 },
     summary: {
       en: 'If one UniFi Intercom Viewer reported an anonymous device id that is not a UUID, the Protect server could not connect at all and every refresh failed. That id is now ignored, so the console connects and everything else keeps working.',
       it: 'Se un solo UniFi Intercom Viewer riportava un identificativo anonimo che non è un UUID, il server Protect non riusciva proprio a collegarsi e ogni aggiornamento falliva. Ora quell\'identificativo viene ignorato, e la console si collega e tutto il resto funziona.',
