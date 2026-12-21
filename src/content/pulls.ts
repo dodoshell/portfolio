@@ -806,4 +806,13 @@ export const pullNotes: PullNote[] = [
       it: 'Prima di salvare il record last-applied usato per i diff a tre vie, KubeVela controllava che stesse sotto il limite delle annotazioni, ma contava il timestamp accanto come 25 byte quando in UTC sono 20. Gli oggetti appena sotto il limite perdevano il record senza motivo; ora il controllo conta il timestamp come viene scritto.',
     },
   },
+  {
+    repo: 'repowise-dev/repowise',
+    number: 7870,
+    fallback: { title: 'fix(calls): let the receiver pick a Kotlin extension declared in several files', state: 'open', stars: 8667 },
+    summary: {
+      en: 'A Kotlin import of a name declared in several files of a package kept only the first file, so a call to the extension for another receiver got no edge in the call graph. The import now keeps every file and the receiver picks the right one; when two fit, the call stays unresolved.',
+      it: "Un import Kotlin di un nome dichiarato in più file di un pacchetto teneva solo il primo file, quindi una chiamata all'extension di un altro receiver restava senza arco nel grafo delle chiamate. Ora l'import tiene tutti i file e sceglie il receiver giusto; se ne vanno bene due, la chiamata resta irrisolta.",
+    },
+  },
 ]
