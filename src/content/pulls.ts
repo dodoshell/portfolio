@@ -797,4 +797,13 @@ export const pullNotes: PullNote[] = [
       it: 'Nelle simulazioni con agenti che passano da uno stato di Markov all\'altro, lo stato successivo di ogni agente veniva estratto con una chiamata separata al generatore casuale, e una simulazione con 10.000 agenti richiedeva circa 20 secondi. Ora le estrazioni avvengono in un solo blocco, circa 30 volte più veloce nel complesso, con esattamente gli stessi numeri di prima.',
     },
   },
+  {
+    repo: 'kubevela/kubevela',
+    number: 8093,
+    fallback: { title: 'Fix(apply): count the last-applied time as written in the size check', state: 'open', stars: 7943 },
+    summary: {
+      en: 'Before saving the last-applied record used for three-way diffs, KubeVela checked whether it fit under the annotation limit, but counted the timestamp beside it as 25 bytes when it is 20 in UTC. Objects just under the limit lost their record for no reason; the check now counts the timestamp as it is written.',
+      it: 'Prima di salvare il record last-applied usato per i diff a tre vie, KubeVela controllava che stesse sotto il limite delle annotazioni, ma contava il timestamp accanto come 25 byte quando in UTC sono 20. Gli oggetti appena sotto il limite perdevano il record senza motivo; ora il controllo conta il timestamp come viene scritto.',
+    },
+  },
 ]
