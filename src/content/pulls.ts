@@ -824,4 +824,13 @@ export const pullNotes: PullNote[] = [
       it: "sq riscriveva una location Databricks in forma canonica con l'host decodificato, quindi un host con escape percentuale perdeva un livello di escape a ogni rilettura, e al terzo passaggio falliva. Ora l'host viene riescapato e rileggere la forma canonica dà la stessa location.",
     },
   },
+  {
+    repo: 'study8677/awesome-architecture',
+    number: 76,
+    fallback: { title: "fix(search): don't open a result while Enter confirms IME text", state: 'open', stars: 2631 },
+    summary: {
+      en: 'In the site search, the Enter that confirms a character with a Chinese input method also opened the first result. Enter now waits until the input method has finished composing.',
+      it: "Nella ricerca del sito, l'Invio che conferma un carattere con un metodo di input cinese apriva anche il primo risultato. Ora l'Invio aspetta che il metodo di input abbia finito di comporre.",
+    },
+  },
 ]
