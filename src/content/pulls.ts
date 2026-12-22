@@ -815,4 +815,13 @@ export const pullNotes: PullNote[] = [
       it: "Un import Kotlin di un nome dichiarato in più file di un pacchetto teneva solo il primo file, quindi una chiamata all'extension di un altro receiver restava senza arco nel grafo delle chiamate. Ora l'import tiene tutti i file e sceglie il receiver giusto; se ne vanno bene due, la chiamata resta irrisolta.",
     },
   },
+  {
+    repo: 'neilotoole/sq',
+    number: 2111,
+    fallback: { title: 'Keep a percent-escaped Databricks host escaped when classifying', state: 'open', stars: 2589 },
+    summary: {
+      en: 'sq rewrote a Databricks location in canonical form with the host decoded, so a percent-escaped host lost one level of escaping each time it was read back, and a third pass failed. The host is now escaped again, so reading the canonical form returns the same location.',
+      it: "sq riscriveva una location Databricks in forma canonica con l'host decodificato, quindi un host con escape percentuale perdeva un livello di escape a ogni rilettura, e al terzo passaggio falliva. Ora l'host viene riescapato e rileggere la forma canonica dà la stessa location.",
+    },
+  },
 ]
