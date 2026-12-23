@@ -869,4 +869,13 @@ export const pullNotes: PullNote[] = [
       it: 'Le tabelle dei fornitori davano per mancanti funzioni che la libreria aveva già, come la sintesi vocale di Mistral. Ora corrispondono al codice, e un test fallisce se tornano a divergere.',
     },
   },
+  {
+    repo: 'lfnovo/esperanto',
+    number: 480,
+    fallback: { title: 'docs: make examples match the code', state: 'open', stars: 231 },
+    summary: {
+      en: 'Many examples in the docs failed when copied, because they used imports and return values that do not exist. They now match the code, and a test runs every import shown in the docs.',
+      it: "Molti esempi della documentazione davano errore se copiati, perché usavano import e valori di ritorno inesistenti. Ora corrispondono al codice, e un test esegue ogni import mostrato nella documentazione.",
+    },
+  },
 ]
