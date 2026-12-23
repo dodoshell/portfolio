@@ -78,15 +78,6 @@ export const pullNotes: PullNote[] = [
     },
   },
   {
-    repo: 'Rizzo-AI-Academy/rizzo-pii',
-    number: 141,
-    fallback: { title: 'fix(app): stop leaking a torch thread pool per request on Windows', state: 'open', stars: 1219 },
-    summary: {
-      en: 'On Windows every request leaked a torch thread pool: 300 requests took the server from 91 to 4,576 threads. The cause was torch, not Flask.',
-      it: 'Su Windows ogni richiesta lasciava vivo un pool di thread di torch: 300 richieste portavano il server da 91 a 4.576 thread. La causa era torch, non Flask.',
-    },
-  },
-  {
     repo: 'ludo-technologies/pyscn',
     number: 866,
     fallback: { title: 'fix(srp): count sibling modules as one concern', state: 'merged', stars: 1097 },
