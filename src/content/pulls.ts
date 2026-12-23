@@ -842,4 +842,13 @@ export const pullNotes: PullNote[] = [
       it: "Se il browser si disconnetteva durante l'anteprima di un allegato, il server chiudeva i file caricati mentre un processo in background li stava ancora leggendo. Ora i file restano aperti finché la lettura non è finita, e poi vengono chiusi.",
     },
   },
+  {
+    repo: 'FPGA-Research/FABulous',
+    number: 1317,
+    fallback: { title: 'fix: leave UserCLK out of the top wrapper when it is disabled', state: 'open', stars: 326 },
+    summary: {
+      en: 'With the user clock disabled, the generated top wrapper still connected a clock port the FPGA fabric no longer had, so the design did not elaborate. The wrapper now leaves that connection out.',
+      it: "Con il clock utente disattivato, il modulo principale generato collegava comunque una porta di clock che l'FPGA non aveva più, e il progetto non si compilava. Ora quel collegamento viene omesso.",
+    },
+  },
 ]
