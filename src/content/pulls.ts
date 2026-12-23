@@ -791,7 +791,7 @@ export const pullNotes: PullNote[] = [
   {
     repo: 'econ-ark/HARK',
     number: 1950,
-    fallback: { title: 'Draw MarkovProcess\'s iid transitions with one call to the RNG', state: 'open', stars: 409 },
+    fallback: { title: 'Draw MarkovProcess\'s iid transitions with one call to the RNG', state: 'merged', stars: 409 },
     summary: {
       en: 'Simulating agents that switch between Markov states drew each agent\'s next state with a separate random-number call, which made a 10,000-agent simulation take about 20 seconds. The draws now happen in one batch, about 30 times faster overall, and give exactly the same numbers as before.',
       it: 'Nelle simulazioni con agenti che passano da uno stato di Markov all\'altro, lo stato successivo di ogni agente veniva estratto con una chiamata separata al generatore casuale, e una simulazione con 10.000 agenti richiedeva circa 20 secondi. Ora le estrazioni avvengono in un solo blocco, circa 30 volte più veloce nel complesso, con esattamente gli stessi numeri di prima.',
@@ -809,7 +809,7 @@ export const pullNotes: PullNote[] = [
   {
     repo: 'repowise-dev/repowise',
     number: 7870,
-    fallback: { title: 'fix(calls): let the receiver pick a Kotlin extension declared in several files', state: 'open', stars: 8667 },
+    fallback: { title: 'fix(calls): let the receiver pick a Kotlin extension declared in several files', state: 'merged', stars: 8667 },
     summary: {
       en: 'A Kotlin import of a name declared in several files of a package kept only the first file, so a call to the extension for another receiver got no edge in the call graph. The import now keeps every file and the receiver picks the right one; when two fit, the call stays unresolved.',
       it: "Un import Kotlin di un nome dichiarato in più file di un pacchetto teneva solo il primo file, quindi una chiamata all'extension di un altro receiver restava senza arco nel grafo delle chiamate. Ora l'import tiene tutti i file e sceglie il receiver giusto; se ne vanno bene due, la chiamata resta irrisolta.",
@@ -818,7 +818,7 @@ export const pullNotes: PullNote[] = [
   {
     repo: 'neilotoole/sq',
     number: 2111,
-    fallback: { title: 'Keep a percent-escaped Databricks host escaped when classifying', state: 'open', stars: 2589 },
+    fallback: { title: 'Keep a percent-escaped Databricks host escaped when classifying', state: 'merged', stars: 2589 },
     summary: {
       en: 'sq rewrote a Databricks location in canonical form with the host decoded, so a percent-escaped host lost one level of escaping each time it was read back, and a third pass failed. The host is now escaped again, so reading the canonical form returns the same location.',
       it: "sq riscriveva una location Databricks in forma canonica con l'host decodificato, quindi un host con escape percentuale perdeva un livello di escape a ogni rilettura, e al terzo passaggio falliva. Ora l'host viene riescapato e rileggere la forma canonica dà la stessa location.",
