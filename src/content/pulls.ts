@@ -656,7 +656,7 @@ export const pullNotes: PullNote[] = [
   {
     repo: 'unovue/reka-ui',
     number: 3652,
-    fallback: { title: 'fix(DateRangePicker): keep the month of the picked end date in view', state: 'open', stars: 7013 },
+    fallback: { title: 'fix(DateRangePicker): keep the month of the picked end date in view', state: 'merged', stars: 7013 },
     summary: {
       en: 'In the date range picker, picking the end date in a later month sent the calendar back to the start month and lost focus. The calendar now stays on the month where the end date was picked.',
       it: 'Nel selettore di intervalli di date, scegliere la data di fine in un mese successivo riportava il calendario al mese di inizio e perdeva il focus. Ora il calendario resta sul mese in cui si è scelta la data di fine.',
