@@ -800,7 +800,7 @@ export const pullNotes: PullNote[] = [
   {
     repo: 'kubevela/kubevela',
     number: 8093,
-    fallback: { title: 'Fix(apply): count the last-applied time as written in the size check', state: 'open', stars: 7943 },
+    fallback: { title: 'Fix(apply): count the last-applied time as written in the size check', state: 'merged', stars: 7943 },
     summary: {
       en: 'Before saving the last-applied record used for three-way diffs, KubeVela checked whether it fit under the annotation limit, but counted the timestamp beside it as 25 bytes when it is 20 in UTC. Objects just under the limit lost their record for no reason; the check now counts the timestamp as it is written.',
       it: 'Prima di salvare il record last-applied usato per i diff a tre vie, KubeVela controllava che stesse sotto il limite delle annotazioni, ma contava il timestamp accanto come 25 byte quando in UTC sono 20. Gli oggetti appena sotto il limite perdevano il record senza motivo; ora il controllo conta il timestamp come viene scritto.',
