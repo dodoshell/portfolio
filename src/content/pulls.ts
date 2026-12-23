@@ -869,4 +869,13 @@ export const pullNotes: PullNote[] = [
       it: "Molti esempi della documentazione davano errore se copiati, perché usavano import e valori di ritorno inesistenti. Ora corrispondono al codice, e un test esegue ogni import mostrato nella documentazione.",
     },
   },
+  {
+    repo: 'floci-io/floci-az',
+    number: 1061,
+    fallback: { title: 'fix(servicebus): refuse entity names longer than Azure allows', state: 'open', stars: 996 },
+    summary: {
+      en: 'The Azure emulator accepted Service Bus names of any length, so a rule that worked locally could be refused by the real service. It now applies Azure’s limits: 50 characters for rules and subscriptions, 260 for queues and topics.',
+      it: 'L’emulatore Azure accettava nomi Service Bus di qualsiasi lunghezza, così una regola che funzionava in locale poteva essere rifiutata dal servizio vero. Ora applica i limiti di Azure: 50 caratteri per regole e sottoscrizioni, 260 per code e topic.',
+    },
+  },
 ]
