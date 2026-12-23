@@ -728,7 +728,7 @@ export const pullNotes: PullNote[] = [
   {
     repo: 'eXist-db/exist',
     number: 7193,
-    fallback: { title: '[bugfix] Make a simple map in a predicate select its context nodes', state: 'open', stars: 474 },
+    fallback: { title: '[bugfix] Make a simple map in a predicate select its context nodes', state: 'merged', stars: 474 },
     summary: {
       en: 'On documents stored in the database, a filter that used the simple map operator, such as wrap/*[t ! .], also returned the nodes the map produced, or only those. It now selects the same nodes as on the same XML in memory.',
       it: 'Sui documenti salvati nel database, un filtro che usava l\'operatore di mappa semplice, come wrap/*[t ! .], restituiva anche i nodi prodotti dalla mappa, o solo quelli. Ora seleziona gli stessi nodi che si ottengono sullo stesso XML in memoria.',
