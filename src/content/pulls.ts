@@ -833,4 +833,13 @@ export const pullNotes: PullNote[] = [
       it: "Nella ricerca del sito, l'Invio che conferma un carattere con un metodo di input cinese apriva anche il primo risultato. Ora l'Invio aspetta che il metodo di input abbia finito di comporre.",
     },
   },
+  {
+    repo: 'LearningCircuit/local-deep-research',
+    number: 11611,
+    fallback: { title: 'fix(web): keep attachment uploads open until the worker finishes', state: 'open', stars: 9872 },
+    summary: {
+      en: 'When the browser disconnected during an attachment preview, the server closed the uploaded files while a background worker was still reading them. The worker now keeps them open until it is done and then closes them itself.',
+      it: "Se il browser si disconnetteva durante l'anteprima di un allegato, il server chiudeva i file caricati mentre un processo in background li stava ancora leggendo. Ora i file restano aperti finché la lettura non è finita, e poi vengono chiusi.",
+    },
+  },
 ]
