@@ -851,4 +851,13 @@ export const pullNotes: PullNote[] = [
       it: "Con il clock utente disattivato, il modulo principale generato collegava comunque una porta di clock che l'FPGA non aveva più, e il progetto non si compilava. Ora quel collegamento viene omesso.",
     },
   },
+  {
+    repo: 'FPGA-Research/FABulous',
+    number: 1318,
+    fallback: { title: 'fix: configure the border rows in the top wrapper when they hold config bits', state: 'open', stars: 326 },
+    summary: {
+      en: 'When the top or bottom row of the FPGA fabric needed configuration, the generated top wrapper skipped it while the bitstream included it, so the configuration did not load correctly. Both now follow the same rule.',
+      it: "Quando la prima o l'ultima riga dell'FPGA andava configurata, il modulo principale generato la saltava mentre il bitstream la includeva, e la configurazione non veniva caricata correttamente. Ora seguono la stessa regola.",
+    },
+  },
 ]
