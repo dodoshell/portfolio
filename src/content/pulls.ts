@@ -914,4 +914,13 @@ export const pullNotes: PullNote[] = [
       it: 'Web Fragments fa girare app indipendenti nella stessa pagina. Un’app che estendeva un elemento del browser, per esempio un pulsante, ne riceveva uno normale o quello della pagina che la ospita. Ora riceve il proprio.',
     },
   },
+  {
+    repo: 'eXist-db/exist',
+    number: 7209,
+    fallback: { title: '[bugfix] Look for the legacy root controller in the base directory', state: 'open', stars: 474 },
+    summary: {
+      en: 'eXist-db sends web requests through a controller file. The main one was only found for the home page when it had its older name, controller.xql, so every other address without its own controller skipped it. It is now found for those too.',
+      it: 'eXist-db fa passare le richieste web da un file controller. Quello principale, se aveva il vecchio nome controller.xql, veniva trovato solo per la pagina iniziale, e gli altri indirizzi senza un proprio controller lo saltavano. Ora viene trovato anche per quelli.',
+    },
+  },
 ]
