@@ -896,4 +896,13 @@ export const pullNotes: PullNote[] = [
       it: 'Un piano poteva verificare il lavoro confrontando con un numero l’output di un grep -c ricorsivo, ma quel comando stampa una riga per file, quindi il controllo falliva anche a lavoro corretto. Ora il validatore dei piani lo segnala e mostra una forma che funziona.',
     },
   },
+  {
+    repo: 'floci-io/floci-gcp',
+    number: 1050,
+    fallback: { title: 'fix(lifecycle): log why startup failed before shutting down', state: 'open', stars: 616 },
+    summary: {
+      en: 'When the Google Cloud emulator could not start, for example because of a mistake in its startup file, it sometimes closed without saying why. The reason is now written to the log before it shuts down.',
+      it: 'Quando l’emulatore di Google Cloud non riusciva a partire, per esempio per un errore nel file di avvio, a volte si chiudeva senza dire perché. Ora il motivo viene scritto nel log prima dell’arresto.',
+    },
+  },
 ]
