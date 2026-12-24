@@ -878,4 +878,13 @@ export const pullNotes: PullNote[] = [
       it: 'L’emulatore Azure accettava nomi Service Bus di qualsiasi lunghezza, così una regola che funzionava in locale poteva essere rifiutata dal servizio vero. Ora applica i limiti di Azure: 50 caratteri per regole e sottoscrizioni, 260 per code e topic.',
     },
   },
+  {
+    repo: 'ArcadeData/arcadedb',
+    number: 15896,
+    fallback: { title: 'fix(#15894): lazy load repositions the buffer when a read listener returns the same record', state: 'open', stars: 1317 },
+    summary: {
+      en: 'When a listener read a property while a document was being loaded, the first value the application asked for came back empty even though it was stored. The first read is now correct.',
+      it: 'Se un listener leggeva una proprietà mentre un documento veniva caricato, il primo valore chiesto dall’applicazione tornava vuoto anche se era salvato. Ora la prima lettura è corretta.',
+    },
+  },
 ]
