@@ -887,4 +887,13 @@ export const pullNotes: PullNote[] = [
       it: 'Se un listener leggeva una proprietà mentre un documento veniva caricato, il primo valore chiesto dall’applicazione tornava vuoto anche se era salvato. Ora la prima lettura è corretta.',
     },
   },
+  {
+    repo: 'open-gsd/gsd-core',
+    number: 7430,
+    fallback: { title: 'fix(#7276): report a recursive grep -c gate compared with a number', state: 'open', stars: 12541 },
+    summary: {
+      en: 'A plan could check its work by comparing the output of a recursive grep -c with a number, but that command prints one line per file, so the check failed even when the work was right. The plan validator now reports it and shows a form that works.',
+      it: 'Un piano poteva verificare il lavoro confrontando con un numero l’output di un grep -c ricorsivo, ma quel comando stampa una riga per file, quindi il controllo falliva anche a lavoro corretto. Ora il validatore dei piani lo segnala e mostra una forma che funziona.',
+    },
+  },
 ]
