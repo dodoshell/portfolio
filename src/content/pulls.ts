@@ -932,4 +932,13 @@ export const pullNotes: PullNote[] = [
       it: 'Un\'app poteva usare un archivio di segreti dell\'emulatore di Azure con un nome locale solo disattivando un controllo di sicurezza delle librerie Microsoft. Ora l\'emulatore risponde con il nome chiamato e il suo certificato lo comprende, quindi il controllo può restare attivo.',
     },
   },
+  {
+    repo: 'TurboDocx/html-to-docx',
+    number: 308,
+    fallback: { title: 'fix(table): keep the text of blocks in a <div> in a table cell', state: 'open', stars: 240 },
+    summary: {
+      en: 'When a web page was turned into a Word file, paragraphs, lists and headings grouped inside a table cell disappeared without any warning. They now all show up in the document, in the right order.',
+      it: 'Trasformando una pagina web in un file Word, i paragrafi, gli elenchi e i titoli raggruppati dentro la cella di una tabella sparivano senza alcun avviso. Ora compaiono tutti nel documento, nell\'ordine giusto.',
+    },
+  },
 ]
