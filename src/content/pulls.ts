@@ -854,7 +854,7 @@ export const pullNotes: PullNote[] = [
   {
     repo: 'lfnovo/esperanto',
     number: 479,
-    fallback: { title: 'docs: align provider matrices with the registry', state: 'open', stars: 231 },
+    fallback: { title: 'docs: align provider matrices with the registry', state: 'merged', stars: 231 },
     summary: {
       en: 'The provider tables said some capabilities were missing when the library already had them, such as text-to-speech for Mistral. They now match the code, and a test fails if they drift apart again.',
       it: 'Le tabelle dei fornitori davano per mancanti funzioni che la libreria aveva già, come la sintesi vocale di Mistral. Ora corrispondono al codice, e un test fallisce se tornano a divergere.',
