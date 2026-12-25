@@ -863,7 +863,7 @@ export const pullNotes: PullNote[] = [
   {
     repo: 'lfnovo/esperanto',
     number: 480,
-    fallback: { title: 'docs: make examples match the code', state: 'open', stars: 231 },
+    fallback: { title: 'docs: make examples match the code', state: 'merged', stars: 231 },
     summary: {
       en: 'Many examples in the docs failed when copied, because they used imports and return values that do not exist. They now match the code, and a test runs every import shown in the docs.',
       it: "Molti esempi della documentazione davano errore se copiati, perché usavano import e valori di ritorno inesistenti. Ora corrispondono al codice, e un test esegue ogni import mostrato nella documentazione.",
