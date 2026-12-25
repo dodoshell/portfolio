@@ -944,7 +944,7 @@ export const pullNotes: PullNote[] = [
   {
     repo: 'DresdenGman/EPSILON-trading-simulator',
     number: 61,
-    fallback: { title: 'fix(cli): reject unknown options, missing values and extra files', state: 'open', stars: 293 },
+    fallback: { title: 'fix(cli): reject unknown options, missing values and extra files', state: 'merged', stars: 293 },
     summary: {
       en: 'This tool tests whether a trading strategy really holds up, and can block a release when it does not. A typo in the command used to switch that check off silently. Now it stops with a clear error.',
       it: 'Questo strumento verifica se una strategia di trading regge davvero e può bloccare una pubblicazione quando non regge. Un errore di battitura nel comando disattivava il controllo senza dirlo. Ora si ferma con un errore chiaro.',
