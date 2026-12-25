@@ -950,4 +950,13 @@ export const pullNotes: PullNote[] = [
       it: 'Questo strumento verifica se una strategia di trading regge davvero e può bloccare una pubblicazione quando non regge. Un errore di battitura nel comando disattivava il controllo senza dirlo. Ora si ferma con un errore chiaro.',
     },
   },
+  {
+    repo: 'igerber/diff-diff',
+    number: 1157,
+    fallback: { title: 'fix(dml): zero-weight PSUs no longer count for the cross-fitting folds', state: 'open', stars: 420 },
+    summary: {
+      en: 'This library measures whether a policy or a change really had an effect. With survey data, if one whole group of people had no answers, the calculation could stop with an unclear error. Now it uses the groups that do have data.',
+      it: 'Questa libreria misura se una politica o un cambiamento ha avuto davvero un effetto. Con i dati dei sondaggi, se un intero gruppo di persone non aveva risposte, il calcolo poteva fermarsi con un errore poco chiaro. Ora usa i gruppi che hanno dati.',
+    },
+  },
 ]
