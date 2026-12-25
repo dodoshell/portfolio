@@ -959,4 +959,13 @@ export const pullNotes: PullNote[] = [
       it: 'Questa libreria misura se una politica o un cambiamento ha avuto davvero un effetto. Con i dati dei sondaggi, se un intero gruppo di persone non aveva risposte, il calcolo poteva fermarsi con un errore poco chiaro. Ora usa i gruppi che hanno dati.',
     },
   },
+  {
+    repo: 'igerber/diff-diff',
+    number: 1159,
+    fallback: { title: 'fix(survey): cluster= warns about a single-cluster stratum, as psu= does', state: 'open', stars: 420 },
+    summary: {
+      en: 'When a part of the survey data was too small to be used, this library left it out of the margin of error without saying so. Now it always tells you.',
+      it: 'Quando una parte dei dati di un sondaggio era troppo piccola per essere usata, questa libreria la escludeva dal margine di errore senza dirlo. Ora avvisa sempre.',
+    },
+  },
 ]
