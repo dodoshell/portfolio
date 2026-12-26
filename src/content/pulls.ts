@@ -968,4 +968,13 @@ export const pullNotes: PullNote[] = [
       it: 'Quando una parte dei dati di un sondaggio era troppo piccola per essere usata, questa libreria la escludeva dal margine di errore senza dirlo. Ora avvisa sempre.',
     },
   },
+  {
+    repo: 'casid/jte',
+    number: 616,
+    fallback: { title: 'Fix unnamed template parameters that contain =', state: 'open', stars: 1153 },
+    summary: {
+      en: 'This tool builds web pages from reusable pieces. Passing a small bit of page with an equals sign in it, such as a colored label, stopped everything with a confusing error. Now it just works.',
+      it: 'Questo strumento costruisce pagine web a partire da pezzi riutilizzabili. Se si passava un pezzetto di pagina che conteneva un segno di uguale, come un\'etichetta colorata, tutto si fermava con un errore poco chiaro. Ora funziona.',
+    },
+  },
 ]
