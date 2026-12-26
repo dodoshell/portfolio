@@ -899,7 +899,7 @@ export const pullNotes: PullNote[] = [
   {
     repo: 'floci-io/floci-gcp',
     number: 1050,
-    fallback: { title: 'fix(lifecycle): log why startup failed before shutting down', state: 'open', stars: 616 },
+    fallback: { title: 'fix(lifecycle): log why startup failed before shutting down', state: 'merged', stars: 616 },
     summary: {
       en: 'When the Google Cloud emulator could not start, for example because of a mistake in its startup file, it sometimes closed without saying why. The reason is now written to the log before it shuts down.',
       it: 'Quando l’emulatore di Google Cloud non riusciva a partire, per esempio per un errore nel file di avvio, a volte si chiudeva senza dire perché. Ora il motivo viene scritto nel log prima dell’arresto.',
@@ -993,6 +993,15 @@ export const pullNotes: PullNote[] = [
     summary: {
       en: 'This tool simulates how thousands of people move around a city. One of the ways to plug in your own rules did not receive the simulation settings, so the run stopped with an error. Now it gets them like all the others.',
       it: 'Questo strumento simula come si spostano migliaia di persone in una città. Uno dei modi per aggiungere regole proprie non riceveva le impostazioni della simulazione, che si fermava con un errore. Ora le riceve come tutti gli altri.',
+    },
+  },
+  {
+    repo: 'UniversalMediaServer/UniversalMediaServer',
+    number: 6608,
+    fallback: { title: 'Fix range requests for converted images', state: 'open', stars: 2691 },
+    summary: {
+      en: 'This program sends photos, music and videos from your computer to the TV. When it converted a photo, some players received it cut off at the bottom or could not open it. Now the whole photo arrives.',
+      it: 'Questo programma manda foto, musica e video dal computer alla TV. Quando convertiva una foto, alcuni lettori la ricevevano tagliata in basso o non riuscivano ad aprirla. Ora arriva intera.',
     },
   },
 ]
