@@ -986,4 +986,13 @@ export const pullNotes: PullNote[] = [
       it: 'Questa app compila la dichiarazione dei redditi americana. Per gli anni dal 2020 al 2024 sbagliava un credito fiscale per chi ha redditi bassi, a volte di migliaia di dollari. Ora gli importi coincidono con le tabelle ufficiali.',
     },
   },
+  {
+    repo: 'matsim-org/matsim-libs',
+    number: 5393,
+    fallback: { title: 'fix(core): set config and iteration number on modules from installOverridingQSimModule', state: 'open', stars: 659 },
+    summary: {
+      en: 'This tool simulates how thousands of people move around a city. One of the ways to plug in your own rules did not receive the simulation settings, so the run stopped with an error. Now it gets them like all the others.',
+      it: 'Questo strumento simula come si spostano migliaia di persone in una città. Uno dei modi per aggiungere regole proprie non riceveva le impostazioni della simulazione, che si fermava con un errore. Ora le riceve come tutti gli altri.',
+    },
+  },
 ]
