@@ -1004,4 +1004,13 @@ export const pullNotes: PullNote[] = [
       it: 'Questo programma manda foto, musica e video dal computer alla TV. Quando convertiva una foto, alcuni lettori la ricevevano tagliata in basso o non riuscivano ad aprirla. Ora arriva intera.',
     },
   },
+  {
+    repo: 'LearningCircuit/local-deep-research',
+    number: 11966,
+    fallback: { title: 'fix(zotero): count the auto-sync interval from the last sync', state: 'open', stars: 9896 },
+    summary: {
+      en: 'This research tool can copy your Zotero library by itself every few days. The wait started over each time you signed in, so with long intervals the copy never happened. Now it counts from the last copy.',
+      it: 'Questo strumento di ricerca può copiare da solo la tua libreria Zotero ogni tot giorni. L\'attesa ripartiva da zero a ogni accesso, quindi con intervalli lunghi la copia non avveniva mai. Ora si conta dall\'ultima copia.',
+    },
+  },
 ]
