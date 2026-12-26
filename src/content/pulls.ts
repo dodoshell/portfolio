@@ -977,4 +977,13 @@ export const pullNotes: PullNote[] = [
       it: 'Questo strumento costruisce pagine web a partire da pezzi riutilizzabili. Se si passava un pezzetto di pagina che conteneva un segno di uguale, come un\'etichetta colorata, tutto si fermava con un errore poco chiaro. Ora funziona.',
     },
   },
+  {
+    repo: 'ustaxes/UsTaxes',
+    number: 2804,
+    fallback: { title: 'Fix EIC values for Y2020-Y2024', state: 'open', stars: 1696 },
+    summary: {
+      en: 'This app fills in US tax returns. For the years 2020 to 2024 it got a tax credit for low-income workers wrong, sometimes by thousands of dollars. The amounts now match the official tables.',
+      it: 'Questa app compila la dichiarazione dei redditi americana. Per gli anni dal 2020 al 2024 sbagliava un credito fiscale per chi ha redditi bassi, a volte di migliaia di dollari. Ora gli importi coincidono con le tabelle ufficiali.',
+    },
+  },
 ]
