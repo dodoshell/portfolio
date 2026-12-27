@@ -1049,4 +1049,13 @@ export const pullNotes: PullNote[] = [
       it: 'Questa libreria misura se una politica o un cambiamento ha avuto davvero un effetto. Avvisa quando mancano dei dati, ma non lo faceva se a tutti ne mancava la stessa quantità. Ora avvisa anche in quel caso.',
     },
   },
+  {
+    repo: 'AppliedEnergistics/Applied-Energistics-2',
+    number: 9162,
+    fallback: { title: 'Fix stock amounts overflowing when an external storage reports Long.MAX_VALUE', state: 'open', stars: 1863 },
+    summary: {
+      en: 'This Minecraft mod stores items and liquids in one network and crafts things for you. If you connected an endless water source, the total could become negative and the mod thought there was no water. Now it counts it correctly.',
+      it: 'Questa mod di Minecraft raccoglie oggetti e liquidi in una sola rete e costruisce le cose al posto tuo. Se collegavi una fonte d\'acqua infinita, il totale poteva diventare negativo e la mod credeva che l\'acqua mancasse. Ora la conta nel modo giusto.',
+    },
+  },
 ]
