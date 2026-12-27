@@ -962,7 +962,7 @@ export const pullNotes: PullNote[] = [
   {
     repo: 'igerber/diff-diff',
     number: 1159,
-    fallback: { title: 'fix(survey): cluster= warns about a single-cluster stratum, as psu= does', state: 'open', stars: 420 },
+    fallback: { title: 'fix(survey): cluster= warns about a single-cluster stratum, as psu= does', state: 'merged', stars: 420 },
     summary: {
       en: 'When a part of the survey data was too small to be used, this library left it out of the margin of error without saying so. Now it always tells you.',
       it: 'Quando una parte dei dati di un sondaggio era troppo piccola per essere usata, questa libreria la escludeva dal margine di errore senza dirlo. Ora avvisa sempre.',
