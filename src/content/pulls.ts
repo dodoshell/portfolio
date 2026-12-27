@@ -1016,7 +1016,7 @@ export const pullNotes: PullNote[] = [
   {
     repo: 'gptme/gptme',
     number: 7446,
-    fallback: { title: "fix(cli): GPTME_MODEL no longer replaces a resumed conversation's saved model", state: 'open', stars: 4591 },
+    fallback: { title: "fix(cli): GPTME_MODEL no longer replaces a resumed conversation's saved model", state: 'merged', stars: 4591 },
     summary: {
       en: 'This is an AI assistant for the terminal. One of its settings changed the AI model of every old conversation you reopened, for good. Now each conversation keeps its own.',
       it: 'Questo è un assistente AI per il terminale. Una sua impostazione cambiava per sempre il modello di ogni vecchia conversazione che riaprivi. Ora ogni conversazione tiene il suo.',
