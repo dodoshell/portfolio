@@ -1040,4 +1040,13 @@ export const pullNotes: PullNote[] = [
       it: 'Questo gestore di file si bloccava quando copiavi o aprivi un tipo speciale di file di Linux e Mac che non finisce mai di caricarsi. Ora mostra un errore, e puoi saltare quel file e copiare gli altri.',
     },
   },
+  {
+    repo: 'igerber/diff-diff',
+    number: 1299,
+    fallback: { title: 'fix(bacon, lwdid, prep): warn when every unit misses the same number of periods', state: 'open', stars: 420 },
+    summary: {
+      en: 'This library measures whether a policy or a change really had an effect. It warns you when some data is missing, but not when everyone was missing the same amount. Now it warns you then too.',
+      it: 'Questa libreria misura se una politica o un cambiamento ha avuto davvero un effetto. Avvisa quando mancano dei dati, ma non lo faceva se a tutti ne mancava la stessa quantità. Ora avvisa anche in quel caso.',
+    },
+  },
 ]
