@@ -1034,7 +1034,7 @@ export const pullNotes: PullNote[] = [
   {
     repo: 'mucommander/mucommander',
     number: 1559,
-    fallback: { title: "fix #1527: don't block when opening a named pipe for reading", state: 'open', stars: 1300 },
+    fallback: { title: "fix #1527: don't block when opening a named pipe for reading", state: 'merged', stars: 1300 },
     summary: {
       en: 'This file manager froze when you copied or opened a special kind of Linux and Mac file that never finishes loading. Now it shows an error, and you can skip that file and copy the rest.',
       it: 'Questo gestore di file si bloccava quando copiavi o aprivi un tipo speciale di file di Linux e Mac che non finisce mai di caricarsi. Ora mostra un errore, e puoi saltare quel file e copiare gli altri.',
