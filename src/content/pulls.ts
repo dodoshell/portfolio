@@ -1058,4 +1058,13 @@ export const pullNotes: PullNote[] = [
       it: 'Questa mod di Minecraft raccoglie oggetti e liquidi in una sola rete e costruisce le cose al posto tuo. Se collegavi una fonte d\'acqua infinita, il totale poteva diventare negativo e la mod credeva che l\'acqua mancasse. Ora la conta nel modo giusto.',
     },
   },
+  {
+    repo: 'sepinf-inc/IPED',
+    number: 3348,
+    fallback: { title: 'Close the standard input of external tools after sending the file (#3340)', state: 'open', stars: 3148 },
+    summary: {
+      en: 'The police use this program to search seized computers for evidence. You can add your own tools to read more kinds of files, but some of them kept waiting because nobody told them the file was over. Now they do get told.',
+      it: 'La polizia usa questo programma per cercare prove nei computer sequestrati. Puoi aggiungere altri strumenti per leggere più tipi di file, ma alcuni restavano in attesa perché nessuno diceva loro che il file era finito. Ora lo sanno.',
+    },
+  },
 ]
