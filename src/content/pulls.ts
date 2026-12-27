@@ -953,7 +953,7 @@ export const pullNotes: PullNote[] = [
   {
     repo: 'igerber/diff-diff',
     number: 1157,
-    fallback: { title: 'fix(dml): zero-weight PSUs no longer count for the cross-fitting folds', state: 'open', stars: 420 },
+    fallback: { title: 'fix(dml): zero-weight PSUs no longer count for the cross-fitting folds', state: 'merged', stars: 420 },
     summary: {
       en: 'This library measures whether a policy or a change really had an effect. With survey data, if one whole group of people had no answers, the calculation could stop with an unclear error. Now it uses the groups that do have data.',
       it: 'Questa libreria misura se una politica o un cambiamento ha avuto davvero un effetto. Con i dati dei sondaggi, se un intero gruppo di persone non aveva risposte, il calcolo poteva fermarsi con un errore poco chiaro. Ora usa i gruppi che hanno dati.',
@@ -1011,6 +1011,15 @@ export const pullNotes: PullNote[] = [
     summary: {
       en: 'This research tool can copy your Zotero library by itself every few days. The wait started over each time you signed in, so with long intervals the copy never happened. Now it counts from the last copy.',
       it: 'Questo strumento di ricerca può copiare da solo la tua libreria Zotero ogni tot giorni. L\'attesa ripartiva da zero a ogni accesso, quindi con intervalli lunghi la copia non avveniva mai. Ora si conta dall\'ultima copia.',
+    },
+  },
+  {
+    repo: 'gptme/gptme',
+    number: 7446,
+    fallback: { title: "fix(cli): GPTME_MODEL no longer replaces a resumed conversation's saved model", state: 'open', stars: 4591 },
+    summary: {
+      en: 'This is an AI assistant for the terminal. One of its settings changed the AI model of every old conversation you reopened, for good. Now each conversation keeps its own.',
+      it: 'Questo è un assistente AI per il terminale. Una sua impostazione cambiava per sempre il modello di ogni vecchia conversazione che riaprivi. Ora ogni conversazione tiene il suo.',
     },
   },
 ]
