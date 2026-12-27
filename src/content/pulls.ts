@@ -1025,7 +1025,7 @@ export const pullNotes: PullNote[] = [
   {
     repo: 'gptme/gptme',
     number: 7448,
-    fallback: { title: "fix(cli): a resumed conversation uses its own workspace's gptme.toml", state: 'open', stars: 4591 },
+    fallback: { title: "fix(cli): a resumed conversation uses its own workspace's gptme.toml", state: 'merged', stars: 4591 },
     summary: {
       en: 'If you reopened a conversation of this AI assistant from another folder, it used the settings of that folder instead of the project it was working on. Now it uses the right ones.',
       it: 'Se riaprivi una conversazione di questo assistente AI da un\'altra cartella, usava le impostazioni di quella cartella e non del progetto su cui stava lavorando. Ora usa quelle giuste.',
