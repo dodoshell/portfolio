@@ -926,7 +926,7 @@ export const pullNotes: PullNote[] = [
   {
     repo: 'floci-io/floci-az',
     number: 1069,
-    fallback: { title: 'fix(keyvault): name the called host\'s domain in the challenge of a local vault', state: 'open', stars: 1010 },
+    fallback: { title: 'fix(keyvault): name the called host\'s domain in the challenge of a local vault', state: 'merged', stars: 1010 },
     summary: {
       en: 'Apps could reach a secret vault in the Azure emulator by a local name only after switching off a safety check in Microsoft\'s libraries. The emulator now answers with the name that was called, and its certificate covers it, so the check can stay on.',
       it: 'Un\'app poteva usare un archivio di segreti dell\'emulatore di Azure con un nome locale solo disattivando un controllo di sicurezza delle librerie Microsoft. Ora l\'emulatore risponde con il nome chiamato e il suo certificato lo comprende, quindi il controllo può restare attivo.',
