@@ -1094,4 +1094,13 @@ export const pullNotes: PullNote[] = [
       it: 'Una regola che tiene in ordine le righe e le colonne di una tabella controllava solo le righe, e leggeva ogni tabella come quadrata. Il risolutore poteva accettare risposte sbagliate e scartarne di giuste. Ora controlla entrambe, su tabelle di qualsiasi forma.',
     },
   },
+  {
+    repo: 'apache/nullaway',
+    number: 2300,
+    fallback: { title: 'Check @Nullable type arguments that have type arguments of their own', state: 'open', stars: 4158 },
+    summary: {
+      en: 'NullAway finds places in Java code where a missing value could crash the program. It warned about a possibly empty text where none is allowed, but not about a possibly empty list of texts. Now it warns about both.',
+      it: 'NullAway trova i punti del codice Java in cui un valore mancante può far bloccare il programma. Avvisava per un testo che poteva mancare dove non è permesso, ma non per una lista di testi. Ora avvisa in entrambi i casi.',
+    },
+  },
 ]
