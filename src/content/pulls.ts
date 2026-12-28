@@ -1112,4 +1112,13 @@ export const pullNotes: PullNote[] = [
       it: 'Defuddle prende una pagina web e tiene solo l\'articolo. Le immagini ospitate su Dropbox o Xbox sparivano, perché leggeva "dropbox.com" come "x.com" e le credeva dei tweet. Ora controlla il nome intero del sito.',
     },
   },
+  {
+    repo: 'igerber/diff-diff',
+    number: 1348,
+    fallback: { title: 'fix(synthetic_control): leave_one_out() keeps integer donor ids', state: 'open', stars: 425 },
+    summary: {
+      en: 'diff-diff measures the effect of a change, such as a new law, by comparing who had it with who did not. One of its tables turned whole-number ids into decimals, and very large ids got mixed up. Now the ids stay as they are.',
+      it: 'diff-diff misura l\'effetto di un cambiamento, per esempio una nuova legge, confrontando chi l\'ha avuto con chi no. Una sua tabella trasformava i codici interi in numeri con la virgola, e quelli molto grandi si confondevano. Ora i codici restano come sono.',
+    },
+  },
 ]
