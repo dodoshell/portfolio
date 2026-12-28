@@ -1076,4 +1076,13 @@ export const pullNotes: PullNote[] = [
       it: 'Malloy è un linguaggio per fare domande ai database. Quando ordinavi un elenco su SQL Server, i valori vuoti finivano in cima, e un elenco corto poteva lasciare fuori quelli veri. Ora i valori vuoti vanno in fondo.',
     },
   },
+  {
+    repo: 'DSheirer/sdrtrunk',
+    number: 3103,
+    fallback: { title: '#3022 Clone an alias with its Listen priority', state: 'open', stars: 2291 },
+    summary: {
+      en: 'Cloning an alias kept its record and follow settings but not its listening priority, so the clone of a muted alias could be heard again. The clone now has the same priority as the original.',
+      it: 'Clonando un alias si conservavano le impostazioni di registrazione e di inseguimento ma non la priorità di ascolto, così il clone di un alias silenziato si sentiva di nuovo. Ora il clone ha la stessa priorità dell\'originale.',
+    },
+  },
 ]
