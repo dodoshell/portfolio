@@ -980,7 +980,7 @@ export const pullNotes: PullNote[] = [
   {
     repo: 'ustaxes/UsTaxes',
     number: 2804,
-    fallback: { title: 'Fix EIC values for Y2020-Y2024', state: 'open', stars: 1696 },
+    fallback: { title: 'Fix EIC values for Y2020-Y2024', state: 'merged', stars: 1696 },
     summary: {
       en: 'This app fills in US tax returns. For the years 2020 to 2024 it got a tax credit for low-income workers wrong, sometimes by thousands of dollars. The amounts now match the official tables.',
       it: 'Questa app compila la dichiarazione dei redditi americana. Per gli anni dal 2020 al 2024 sbagliava un credito fiscale per chi ha redditi bassi, a volte di migliaia di dollari. Ora gli importi coincidono con le tabelle ufficiali.',
@@ -1043,7 +1043,7 @@ export const pullNotes: PullNote[] = [
   {
     repo: 'igerber/diff-diff',
     number: 1299,
-    fallback: { title: 'fix(bacon, lwdid, prep): warn when every unit misses the same number of periods', state: 'open', stars: 420 },
+    fallback: { title: 'fix(bacon, lwdid, prep): warn when every unit misses the same number of periods', state: 'merged', stars: 420 },
     summary: {
       en: 'This library measures whether a policy or a change really had an effect. It warns you when some data is missing, but not when everyone was missing the same amount. Now it warns you then too.',
       it: 'Questa libreria misura se una politica o un cambiamento ha avuto davvero un effetto. Avvisa quando mancano dei dati, ma non lo faceva se a tutti ne mancava la stessa quantità. Ora avvisa anche in quel caso.',
