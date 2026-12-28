@@ -1067,4 +1067,13 @@ export const pullNotes: PullNote[] = [
       it: 'La polizia usa questo programma per cercare prove nei computer sequestrati. Puoi aggiungere altri strumenti per leggere più tipi di file, ma alcuni restavano in attesa perché nessuno diceva loro che il file era finito. Ora lo sanno.',
     },
   },
+  {
+    repo: 'malloydata/malloy',
+    number: 3390,
+    fallback: { title: 'SQL Server: NULL sorts last in ascending order', state: 'open', stars: 2648 },
+    summary: {
+      en: 'Malloy is a language for asking questions to databases. When you sorted a list on SQL Server, the empty values came first, so a short list could leave out the real ones. Now the empty values go to the end.',
+      it: 'Malloy è un linguaggio per fare domande ai database. Quando ordinavi un elenco su SQL Server, i valori vuoti finivano in cima, e un elenco corto poteva lasciare fuori quelli veri. Ora i valori vuoti vanno in fondo.',
+    },
+  },
 ]
