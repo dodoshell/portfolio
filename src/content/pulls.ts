@@ -1061,7 +1061,7 @@ export const pullNotes: PullNote[] = [
   {
     repo: 'sepinf-inc/IPED',
     number: 3348,
-    fallback: { title: 'Close the standard input of external tools after sending the file (#3340)', state: 'open', stars: 3148 },
+    fallback: { title: 'Close the standard input of external tools after sending the file (#3340)', state: 'merged', stars: 3148 },
     summary: {
       en: 'The police use this program to search seized computers for evidence. You can add your own tools to read more kinds of files, but some of them kept waiting because nobody told them the file was over. Now they do get told.',
       it: 'La polizia usa questo programma per cercare prove nei computer sequestrati. Puoi aggiungere altri strumenti per leggere più tipi di file, ma alcuni restavano in attesa perché nessuno diceva loro che il file era finito. Ora lo sanno.',
