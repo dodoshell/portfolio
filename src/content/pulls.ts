@@ -1103,4 +1103,13 @@ export const pullNotes: PullNote[] = [
       it: 'NullAway trova i punti del codice Java in cui un valore mancante può far bloccare il programma. Avvisava per un testo che poteva mancare dove non è permesso, ma non per una lista di testi. Ora avvisa in entrambi i casi.',
     },
   },
+  {
+    repo: 'kepano/defuddle',
+    number: 632,
+    fallback: { title: 'Markdown: Match embeds by host', state: 'open', stars: 10609 },
+    summary: {
+      en: 'Defuddle takes a web page and keeps only the article. Pictures stored on Dropbox or Xbox went missing, because it read "dropbox.com" as "x.com" and thought they were tweets. Now it checks the whole site name.',
+      it: 'Defuddle prende una pagina web e tiene solo l\'articolo. Le immagini ospitate su Dropbox o Xbox sparivano, perché leggeva "dropbox.com" come "x.com" e le credeva dei tweet. Ora controlla il nome intero del sito.',
+    },
+  },
 ]
