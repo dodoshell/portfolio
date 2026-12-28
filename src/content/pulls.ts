@@ -683,7 +683,7 @@ export const pullNotes: PullNote[] = [
   {
     repo: 'DSheirer/sdrtrunk',
     number: 3025,
-    fallback: { title: '#3020 NXDN channel editor loads and saves the talker alias encoding', state: 'open', stars: 2273 },
+    fallback: { title: '#3020 NXDN channel editor loads and saves the talker alias encoding', state: 'merged', stars: 2273 },
     summary: {
       en: 'In the NXDN channel editor, the talker alias encoding choice was never saved and the box kept showing the last channel\'s choice, so the setting looked shared by every channel. The editor now shows each channel\'s own encoding and saves the choice with the other settings.',
       it: 'Nell\'editor dei canali NXDN la scelta della codifica dei nomi di chi parla non veniva mai salvata e la casella mostrava la scelta dell\'ultimo canale aperto, così l\'impostazione sembrava valere per tutti i canali. Ora l\'editor mostra la codifica di ciascun canale e la salva insieme alle altre impostazioni.',
@@ -737,7 +737,7 @@ export const pullNotes: PullNote[] = [
   {
     repo: 'DSheirer/sdrtrunk',
     number: 3033,
-    fallback: { title: '#3021 Web server Aliases tab uses Category instead of Group', state: 'open', stars: 2276 },
+    fallback: { title: '#3021 Web server Aliases tab uses Category instead of Group', state: 'merged', stars: 2276 },
     summary: {
       en: 'The desktop app had started calling an alias group a category, but the web server\'s Aliases tab still said Group in the table, the editor and the search box. It now says Category, like the desktop app.',
       it: 'L\'app desktop aveva iniziato a chiamare categoria il gruppo di un alias, ma la scheda Alias del server web diceva ancora Group nella tabella, nell\'editor e nella ricerca. Ora dice Category, come l\'app desktop.',
