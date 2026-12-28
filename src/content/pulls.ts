@@ -1085,4 +1085,13 @@ export const pullNotes: PullNote[] = [
       it: 'Clonando un alias si conservavano le impostazioni di registrazione e di inseguimento ma non la priorità di ascolto, così il clone di un alias silenziato si sentiva di nuovo. Ora il clone ha la stessa priorità dell\'originale.',
     },
   },
+  {
+    repo: 'chocoteam/choco-solver',
+    number: 1327,
+    fallback: { title: 'Fix FlatZinc lex2 and strict_lex2 ignoring the columns', state: 'open', stars: 784 },
+    summary: {
+      en: 'A rule that keeps the rows and columns of a table in order only checked the rows, and it read every table as a square. The solver could accept wrong answers and reject right ones. It now checks both, on tables of any shape.',
+      it: 'Una regola che tiene in ordine le righe e le colonne di una tabella controllava solo le righe, e leggeva ogni tabella come quadrata. Il risolutore poteva accettare risposte sbagliate e scartarne di giuste. Ora controlla entrambe, su tabelle di qualsiasi forma.',
+    },
+  },
 ]
