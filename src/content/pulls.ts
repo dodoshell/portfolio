@@ -1121,4 +1121,13 @@ export const pullNotes: PullNote[] = [
       it: 'diff-diff misura l\'effetto di un cambiamento, per esempio una nuova legge, confrontando chi l\'ha avuto con chi no. Una sua tabella trasformava i codici interi in numeri con la virgola, e quelli molto grandi si confondevano. Ora i codici restano come sono.',
     },
   },
+  {
+    repo: 'quint-co/quint',
+    number: 2163,
+    fallback: { title: 'Fix the stack overflow when hovering over generic types', state: 'open', stars: 2465 },
+    summary: {
+      en: 'Quint is a language for describing how a system should behave and checking it for mistakes. In VS Code, pointing at some definitions showed an error instead of their type. Now the type shows up.',
+      it: 'Quint è un linguaggio per descrivere come deve comportarsi un sistema e cercarne gli errori. In VS Code, passando il mouse su alcune definizioni compariva un errore invece del loro tipo. Ora il tipo si vede.',
+    },
+  },
 ]
