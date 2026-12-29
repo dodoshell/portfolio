@@ -908,7 +908,7 @@ export const pullNotes: PullNote[] = [
   {
     repo: 'web-fragments/web-fragments',
     number: 494,
-    fallback: { title: 'fix(reframed): support the is option of createElement() in fragments', state: 'open', stars: 500 },
+    fallback: { title: 'fix(reframed): support the is option of createElement() in fragments', state: 'merged', stars: 500 },
     summary: {
       en: 'Web Fragments runs independent apps inside one page. An app that extended a built-in element, such as a button, got a plain one back, or the one of the page around it. It now gets its own.',
       it: 'Web Fragments fa girare app indipendenti nella stessa pagina. Un’app che estendeva un elemento del browser, per esempio un pulsante, ne riceveva uno normale o quello della pagina che la ospita. Ora riceve il proprio.',
