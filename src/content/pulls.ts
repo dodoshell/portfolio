@@ -1130,4 +1130,13 @@ export const pullNotes: PullNote[] = [
       it: 'Quint è un linguaggio per descrivere come deve comportarsi un sistema e cercarne gli errori. In VS Code, passando il mouse su alcune definizioni compariva un errore invece del loro tipo. Ora il tipo si vede.',
     },
   },
+  {
+    repo: 'modem-dev/hunk',
+    number: 1574,
+    fallback: { title: 'Step keyboard selections line by line in unified view', state: 'open', stars: 10109 },
+    summary: {
+      en: 'Hunk shows code changes in the terminal. Selecting lines with the keyboard skipped the line right below a removed one, so you could not pick just the old line and its replacement. Now it moves one line at a time.',
+      it: 'Hunk mostra le modifiche al codice nel terminale. Selezionando le righe da tastiera, quella subito sotto una riga rimossa veniva saltata, e non si potevano scegliere solo la riga vecchia e la sua sostituta. Ora si muove una riga alla volta.',
+    },
+  },
 ]
