@@ -1157,4 +1157,13 @@ export const pullNotes: PullNote[] = [
       it: 'Quagga2 legge i codici a barre da foto e fotocamere. Sui server si bloccava appena caricato se mancava un pacchetto facoltativo per aprire le immagini. Ora parte lo stesso, e quando gli si dà una foto dice che cosa installare.',
     },
   },
+  {
+    repo: 'carbon-design-system/carbon-components-svelte',
+    number: 7032,
+    fallback: { title: "Keep the page's width when a portalled tooltip slides", state: 'open', stars: 2935 },
+    summary: {
+      en: 'A set of ready-made buttons, menus and tables for building websites. On a phone, a small message such as “Failed to copy” near the edge made the whole page slide sideways. Now the page stays still.',
+      it: 'Una raccolta di pulsanti, menu e tabelle pronti per costruire siti. Sul telefono, un piccolo messaggio come «Failed to copy» vicino al bordo faceva scorrere di lato tutta la pagina. Ora la pagina resta ferma.',
+    },
+  },
 ]
