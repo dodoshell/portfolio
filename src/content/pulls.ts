@@ -1139,4 +1139,13 @@ export const pullNotes: PullNote[] = [
       it: 'Skylos cerca il codice che nessuno usa più. Se due classi avevano una funzione interna con lo stesso nome, poteva dire che erano inutili tutte e due anche se venivano usate. Ora capisce quale delle due raggiunge ogni chiamata.',
     },
   },
+  {
+    repo: 'JulianKemmerer/PipelineC',
+    number: 490,
+    fallback: { title: 'Give a struct field left out of the constructor a 0 in native simulation', state: 'open', stars: 758 },
+    summary: {
+      en: 'PipelineC lets you design chips in Python and try them in a simulator before building them. If you left out a value, the real circuit used zero but the simulator stopped with an error. Now both use zero.',
+      it: 'PipelineC permette di progettare chip in Python e di provarli in un simulatore prima di costruirli. Se si tralasciava un valore, il circuito vero usava zero mentre il simulatore si fermava con un errore. Ora usano zero tutti e due.',
+    },
+  },
 ]
