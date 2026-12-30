@@ -1148,4 +1148,13 @@ export const pullNotes: PullNote[] = [
       it: 'PipelineC permette di progettare chip in Python e di provarli in un simulatore prima di costruirli. Se si tralasciava un valore, il circuito vero usava zero mentre il simulatore si fermava con un errore. Ora usano zero tutti e due.',
     },
   },
+  {
+    repo: 'ericblade/quagga2',
+    number: 798,
+    fallback: { title: 'Load the Node image decoder when an image is decoded', state: 'open', stars: 913 },
+    summary: {
+      en: 'Quagga2 reads barcodes from photos and cameras. On servers it stopped as soon as it was loaded if an optional package for opening images was missing. Now it starts anyway, and tells you what to install when you give it a photo.',
+      it: 'Quagga2 legge i codici a barre da foto e fotocamere. Sui server si bloccava appena caricato se mancava un pacchetto facoltativo per aprire le immagini. Ora parte lo stesso, e quando gli si dà una foto dice che cosa installare.',
+    },
+  },
 ]
