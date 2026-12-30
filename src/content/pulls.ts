@@ -1139,4 +1139,13 @@ export const pullNotes: PullNote[] = [
       it: 'Hunk mostra le modifiche al codice nel terminale. Selezionando le righe da tastiera, quella subito sotto una riga rimossa veniva saltata, e non si potevano scegliere solo la riga vecchia e la sua sostituta. Ora si muove una riga alla volta.',
     },
   },
+  {
+    repo: 'duriantaco/skylos',
+    number: 1451,
+    fallback: { title: 'Keep private methods that a subclass calls through self', state: 'open', stars: 1025 },
+    summary: {
+      en: 'Skylos looks for code that nobody uses any more. When two classes had an internal function with the same name, it could call both unused even though they were in use. Now it works out which one each call reaches.',
+      it: 'Skylos cerca il codice che nessuno usa più. Se due classi avevano una funzione interna con lo stesso nome, poteva dire che erano inutili tutte e due anche se venivano usate. Ora capisce quale delle due raggiunge ogni chiamata.',
+    },
+  },
 ]
