@@ -1184,4 +1184,13 @@ export const pullNotes: PullNote[] = [
       it: 'CrossHair cerca errori nei programmi Python provando tanti dati possibili. Alcune ricerche nel testo davano una risposta sbagliata all’inizio o alla fine, quindi poteva sfuggirgli un errore. Ora rispondono come Python.',
     },
   },
+  {
+    repo: 'pschanely/CrossHair',
+    number: 835,
+    fallback: { title: 'Match CPython in regex character classes', state: 'open', stars: 1402 },
+    summary: {
+      en: 'When a text search ignored upper and lower case, CrossHair got some letters wrong: a Japanese letter did not even match itself. Now it asks Python which letters match, so the two always agree.',
+      it: 'Quando una ricerca nel testo ignorava maiuscole e minuscole, CrossHair sbagliava alcune lettere: una lettera giapponese non corrispondeva nemmeno a se stessa. Ora chiede a Python quali lettere valgono, così i due vanno d’accordo.',
+    },
+  },
 ]
