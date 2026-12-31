@@ -1169,7 +1169,7 @@ export const pullNotes: PullNote[] = [
   {
     repo: 'pschanely/CrossHair',
     number: 834,
-    fallback: { title: 'Fix regex boundaries at symbolic string edges', state: 'open', stars: 1402 },
+    fallback: { title: 'Fix regex boundaries at symbolic string edges', state: 'merged', stars: 1402 },
     summary: {
       en: 'CrossHair looks for mistakes in Python programs by trying many possible inputs. Some text searches gave a wrong answer at the start or end of a text, so it could miss a mistake. Now they answer like Python does.',
       it: 'CrossHair cerca errori nei programmi Python provando tanti dati possibili. Alcune ricerche nel testo davano una risposta sbagliata all’inizio o alla fine, quindi poteva sfuggirgli un errore. Ora rispondono come Python.',
