@@ -1193,4 +1193,13 @@ export const pullNotes: PullNote[] = [
       it: 'Quando una ricerca nel testo ignorava maiuscole e minuscole, CrossHair sbagliava alcune lettere: una lettera giapponese non corrispondeva nemmeno a se stessa. Ora chiede a Python quali lettere valgono, così i due vanno d’accordo.',
     },
   },
+  {
+    repo: 'mrwogu/promptscript',
+    number: 1494,
+    fallback: { title: 'Do not warn about the short AGENTS.md of github', state: 'open', stars: 327 },
+    summary: {
+      en: 'PromptScript writes the instruction files of many AI coding tools from one source. With GitHub Copilot and another tool together it always warned about a conflict, even though nothing was lost. Now it warns only when something really is.',
+      it: 'PromptScript scrive da un’unica fonte i file di istruzioni di tanti strumenti AI per programmare. Con GitHub Copilot e un altro strumento insieme segnalava sempre un conflitto, anche se non si perdeva nulla. Ora avvisa solo quando serve.',
+    },
+  },
 ]
