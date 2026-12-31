@@ -1160,7 +1160,7 @@ export const pullNotes: PullNote[] = [
   {
     repo: 'eXist-db/exist',
     number: 7246,
-    fallback: { title: '[bugfix] Do not inline module variables past their declaration', state: 'open', stars: 475 },
+    fallback: { title: '[bugfix] Do not inline module variables past their declaration', state: 'merged', stars: 475 },
     summary: {
       en: 'To go faster, eXist-db copied the value of a variable from a shared file straight into the query. It skipped the check on its type and ignored a value passed from outside. Now it copies only when nothing is lost.',
       it: 'Per andare più veloce, eXist-db copiava il valore di una variabile da un file condiviso direttamente nella query. Saltava il controllo sul tipo e ignorava un valore passato da fuori. Ora copia solo quando non si perde nulla.',
