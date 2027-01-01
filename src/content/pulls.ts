@@ -1220,4 +1220,13 @@ export const pullNotes: PullNote[] = [
       it: 'JSqlParser è la libreria Java che molti programmi usano per leggere le query SQL. Un tipo di colonna con un numero troppo grande, come DECIMAL(12, 2147483648), la mandava in errore interno. Ora segnala un normale errore di sintassi e dice dove si trova.',
     },
   },
+  {
+    repo: 'deluge-torrent/deluge',
+    number: 4044,
+    fallback: { title: 'Keep skipped files skipped with first/last priority', state: 'open', stars: 1828 },
+    summary: {
+      en: 'Deluge is a BitTorrent client. If you asked it to fetch the start and end of each file first, it could also download the files you had told it to skip: one user found 95 GB of them. Now skipped files stay skipped.',
+      it: 'Deluge è un client BitTorrent. Se gli chiedevi di scaricare prima l’inizio e la fine di ogni file, poteva scaricare anche i file che avevi detto di saltare: un utente se ne è trovati 95 GB. Ora i file saltati restano saltati.',
+    },
+  },
 ]
