@@ -1223,7 +1223,7 @@ export const pullNotes: PullNote[] = [
   {
     repo: 'deluge-torrent/deluge',
     number: 4044,
-    fallback: { title: 'Keep skipped files skipped with first/last priority', state: 'open', stars: 1828 },
+    fallback: { title: 'Keep skipped files skipped with first/last priority', state: 'merged', stars: 1828 },
     summary: {
       en: 'Deluge is a BitTorrent client. If you asked it to fetch the start and end of each file first, it could also download the files you had told it to skip: one user found 95 GB of them. Now skipped files stay skipped.',
       it: 'Deluge è un client BitTorrent. Se gli chiedevi di scaricare prima l’inizio e la fine di ogni file, poteva scaricare anche i file che avevi detto di saltare: un utente se ne è trovati 95 GB. Ora i file saltati restano saltati.',
