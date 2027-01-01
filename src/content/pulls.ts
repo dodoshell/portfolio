@@ -1211,4 +1211,13 @@ export const pullNotes: PullNote[] = [
       it: 'Altri due falsi allarmi nello stesso strumento: dava per inutile una classe citata per nome solo nel file di impostazioni del server web, e un campo di un modulo se il suo tipo aveva un nome che inizia con un trattino basso. Ora li riconosce entrambi.',
     },
   },
+  {
+    repo: 'JSQLParser/JSqlParser',
+    number: 3100,
+    fallback: { title: 'Report an out-of-range type scale as a parse error', state: 'open', stars: 5995 },
+    summary: {
+      en: 'JSqlParser is the Java library many programs use to read SQL queries. A column type with an impossibly large number, as in DECIMAL(12, 2147483648), made it crash with an internal error. Now it reports a normal syntax error and says where it is.',
+      it: 'JSqlParser è la libreria Java che molti programmi usano per leggere le query SQL. Un tipo di colonna con un numero troppo grande, come DECIMAL(12, 2147483648), la mandava in errore interno. Ora segnala un normale errore di sintassi e dice dove si trova.',
+    },
+  },
 ]
