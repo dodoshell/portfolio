@@ -1151,7 +1151,7 @@ export const pullNotes: PullNote[] = [
   {
     repo: 'eXist-db/exist',
     number: 7245,
-    fallback: { title: '[bugfix] Keep the declaration of a bound external variable', state: 'open', stars: 475 },
+    fallback: { title: '[bugfix] Keep the declaration of a bound external variable', state: 'merged', stars: 475 },
     summary: {
       en: 'eXist-db keeps queries ready so it can run them again. If the first run passed a value and a later one did not, the later one failed. Now it uses the default value.',
       it: 'eXist-db tiene pronte le query per poterle rieseguire. Se la prima esecuzione passava un valore e una successiva no, quella successiva falliva. Ora usa il valore predefinito.',
