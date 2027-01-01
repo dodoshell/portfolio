@@ -1203,15 +1203,6 @@ export const pullNotes: PullNote[] = [
     },
   },
   {
-    repo: 'duriantaco/skylos',
-    number: 1465,
-    fallback: { title: 'Keep Gunicorn worker classes and private form fields', state: 'open', stars: 1025 },
-    summary: {
-      en: 'Two more false alarms in the same tool: it called a class unused when only the web server’s settings file mentioned it by name, and a form field unused when its type had a name starting with an underscore. Both are now recognised.',
-      it: 'Altri due falsi allarmi nello stesso strumento: dava per inutile una classe citata per nome solo nel file di impostazioni del server web, e un campo di un modulo se il suo tipo aveva un nome che inizia con un trattino basso. Ora li riconosce entrambi.',
-    },
-  },
-  {
     repo: 'JSQLParser/JSqlParser',
     number: 3100,
     fallback: { title: 'Report an out-of-range type scale as a parse error', state: 'open', stars: 5995 },
