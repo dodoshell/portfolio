@@ -1229,4 +1229,13 @@ export const pullNotes: PullNote[] = [
       it: 'Deluge è un client BitTorrent. Se gli chiedevi di scaricare prima l’inizio e la fine di ogni file, poteva scaricare anche i file che avevi detto di saltare: un utente se ne è trovati 95 GB. Ora i file saltati restano saltati.',
     },
   },
+  {
+    repo: 'remotestorage/remotestorage.js',
+    number: 1479,
+    fallback: { title: 'Keep the local change when a PUT is answered with 404', state: 'open', stars: 2434 },
+    summary: {
+      en: 'remoteStorage lets web apps save your data on a server you choose. If that server answered “not found” while saving, the app believed the document was safe and never sent it again. Now it keeps the change, reports the error and tries again.',
+      it: 'remoteStorage permette alle app web di salvare i tuoi dati su un server scelto da te. Se il server rispondeva “non trovato” durante il salvataggio, l’app credeva che il documento fosse al sicuro e non lo inviava più. Ora conserva la modifica, segnala l’errore e riprova.',
+    },
+  },
 ]
