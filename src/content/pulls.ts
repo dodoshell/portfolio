@@ -1196,7 +1196,7 @@ export const pullNotes: PullNote[] = [
   {
     repo: 'mrwogu/promptscript',
     number: 1528,
-    fallback: { title: 'Do not warn when another target keeps the same main file', state: 'open', stars: 327 },
+    fallback: { title: 'Do not warn when another target keeps the same main file', state: 'merged', stars: 327 },
     summary: {
       en: 'A follow-up to the fix above: when two tools shared exactly the same instruction file, the conflict warning could still show up, depending on the order of the tools. Now it looks at the text and not at which tool wrote it.',
       it: 'Seguito della correzione qui sopra: quando due strumenti avevano lo stesso identico file di istruzioni, l’avviso di conflitto poteva ancora comparire, a seconda dell’ordine degli strumenti. Ora guarda il testo e non quale strumento lo ha scritto.',
