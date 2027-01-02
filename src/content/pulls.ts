@@ -1229,4 +1229,13 @@ export const pullNotes: PullNote[] = [
       it: 'remoteStorage permette alle app web di salvare i tuoi dati su un server scelto da te. Se il server rispondeva “non trovato” durante il salvataggio, l’app credeva che il documento fosse al sicuro e non lo inviava più. Ora conserva la modifica, segnala l’errore e riprova.',
     },
   },
+  {
+    repo: 'artiofix/artio',
+    number: 626,
+    fallback: { title: 'Fix sessions missed when a library reconnects after a timeout', state: 'open', stars: 369 },
+    summary: {
+      en: 'Artio connects trading systems over FIX, the messaging standard banks and exchanges use. When a program came back after losing contact with it, only some of its sessions were told they had been taken away. Now every one is.',
+      it: 'Artio collega i sistemi di trading tramite FIX, lo standard di messaggi usato da banche e borse. Quando un programma tornava dopo aver perso il contatto, solo alcune delle sue sessioni venivano avvisate di non essere più sue. Ora lo sono tutte.',
+    },
+  },
 ]
