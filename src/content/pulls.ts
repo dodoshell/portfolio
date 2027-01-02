@@ -1238,4 +1238,13 @@ export const pullNotes: PullNote[] = [
       it: 'Artio collega i sistemi di trading tramite FIX, lo standard di messaggi usato da banche e borse. Quando un programma tornava dopo aver perso il contatto, solo alcune delle sue sessioni venivano avvisate di non essere più sue. Ora lo sono tutte.',
     },
   },
+  {
+    repo: 'generaltranslation/gt',
+    number: 3472,
+    fallback: { title: 'Warn when v11 Plural props or Branch are dropped', state: 'open', stars: 1120 },
+    summary: {
+      en: 'General Translation translates web apps. After a big update, text written the old way, such as the singular form of a sentence, was left out of the translations without a word. Now the tools say which text is left out and how to fix it.',
+      it: 'General Translation traduce le app web. Dopo un grosso aggiornamento, i testi scritti alla vecchia maniera, come la forma singolare di una frase, restavano fuori dalle traduzioni senza dire niente. Ora gli strumenti dicono quali testi restano fuori e come correggerli.',
+    },
+  },
 ]
