@@ -1247,4 +1247,13 @@ export const pullNotes: PullNote[] = [
       it: 'General Translation traduce le app web. Dopo un grosso aggiornamento, i testi scritti alla vecchia maniera, come la forma singolare di una frase, restavano fuori dalle traduzioni senza dire niente. Ora gli strumenti dicono quali testi restano fuori e come correggerli.',
     },
   },
+  {
+    repo: 'JulianKemmerer/PipelineC',
+    number: 497,
+    fallback: { title: 'Write enum members, strings and unwritten locals back as source in AUTO', state: 'open', stars: 758 },
+    summary: {
+      en: 'PipelineC can rewrite a part of a chip to make it smaller or faster. That stopped with an error if the part used a named option, a piece of text or a value not filled in completely. Now all three work.',
+      it: 'PipelineC può riscrivere una parte di un chip per renderla più piccola o più veloce. Si fermava con un errore se quella parte usava un’opzione con un nome, un testo o un valore non compilato del tutto. Ora funzionano tutti e tre.',
+    },
+  },
 ]
