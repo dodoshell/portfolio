@@ -1256,4 +1256,13 @@ export const pullNotes: PullNote[] = [
       it: 'PipelineC può riscrivere una parte di un chip per renderla più piccola o più veloce. Si fermava con un errore se quella parte usava un’opzione con un nome, un testo o un valore non compilato del tutto. Ora funzionano tutti e tre.',
     },
   },
+  {
+    repo: 'eXist-db/exist',
+    number: 7259,
+    fallback: { title: '[bugfix] Follow the value of an external variable in a predicate', state: 'open', stars: 475 },
+    summary: {
+      en: 'eXist-db keeps queries ready so it can run them again. A query first run with a number and then with a piece of text stopped with an error, and in some cases it gave a wrong answer without saying so. Now each run uses its own value.',
+      it: 'eXist-db tiene pronte le query per poterle rieseguire. Una query eseguita prima con un numero e poi con un testo si fermava con un errore, e in certi casi dava una risposta sbagliata senza dirlo. Ora ogni esecuzione usa il proprio valore.',
+    },
+  },
 ]
