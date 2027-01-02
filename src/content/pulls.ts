@@ -1265,4 +1265,13 @@ export const pullNotes: PullNote[] = [
       it: 'eXist-db tiene pronte le query per poterle rieseguire. Una query eseguita prima con un numero e poi con un testo si fermava con un errore, e in certi casi dava una risposta sbagliata senza dirlo. Ora ogni esecuzione usa il proprio valore.',
     },
   },
+  {
+    repo: 'ThreatDefence/agentic-attack-detections',
+    number: 188,
+    fallback: { title: 'strace2events: keep the parent after a second execve', state: 'open', stars: 2634 },
+    summary: {
+      en: 'This project helps spot attacks run by AI agents. One of its tools lists which program started which, from a recording. If a program replaced itself with another one, the tool said it had started itself. Now it names the program that really started it.',
+      it: 'Questo progetto aiuta a riconoscere gli attacchi fatti da agenti AI. Un suo strumento elenca quale programma ha avviato quale, partendo da una registrazione. Se un programma si sostituiva con un altro, lo strumento diceva che si era avviato da solo. Ora indica il programma che lo ha avviato davvero.',
+    },
+  },
 ]
